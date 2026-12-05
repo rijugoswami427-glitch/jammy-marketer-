@@ -1,24 +1,19 @@
 # Brand Jam Jar — Built with Jammie (`The Next Bet × Jammie.ai`)
 
-A zero-signup, 15-second viral web toy for brand founders and marketers.
+A zero-signup, 15-second viral web toy + live URL brand & retention diagnostic built for **The Next Bet × Jammie.ai**.
 
-## Viral Loop Architecture (`K > 1`)
-1. **Land straight on the toy** (no homepage or email gate).
-2. **3 tactile taps** (brand vibe, 11:47 PM marketing crime, what holds it together) + optional 1-word brand name.
-3. **Instant bespoke result** (<1s after a tactile jar-pop animation): 1 of 12 collectible Jammie Jam Jars, FDA-style **Marketing Nutrition Facts**, **Creative Director Roast**, and **Chaos Score**.
-4. **One-tap feed-ready sharing**: Exports a crisp `1080×1350` Canvas PNG card + deep `?vs=` duel links for **WhatsApp** and **LinkedIn**.
-5. **Friend Duel Loop (`?vs=...`)**: Friends who tap a shared link see the sender's jar score right at the top, mix their own in 15s, and unlock a **Brand Collab Compatibility Verdict**.
-6. **Jammie Waitlist Off-Ramp**: Team-tagged `https://jammie.ai/waitlist` CTA with full UTM + `ref` tracking.
+## Features
+- **Brand Jam Jar:** 3-tap zero-signup flow, 12 collectible flavors, Marketing Nutrition Facts, Creative Director Roast, `?vs=` friend duel mode, synthesized Web Audio, and `1080×1350` Canvas PNG share cards.
+- **Live URL & Retention Audit (`?mode=cyber`):** Scans real webpage HTML via `/api/analyze`, diagnoses why visitors scroll past or leave in plain English, plots attention decay & 90-day retention curves, and shows how Jammie fixes each gap.
+- **Hour-One Telemetry & Team-Tagged Waitlist:** Tracks real events via `/api/track` and links to `https://jammie.ai/waitlist` with UTM attribution (`js/config.js`).
 
-## Quick Local Preview
+## Deploy on Vercel (Permanent URL + Serverless `/api/analyze` & `/api/track`)
+1. Import this repository on [vercel.com/new](https://vercel.com/new).
+2. Leave Framework Preset as **Other** (zero build step needed) and click **Deploy**.
+3. Ensure **Vercel Authentication / Deployment Protection** is disabled on Production so anyone can open the link with zero sign-up.
+
+## Local Preview
 ```bash
-python3 -m http.server 4173
+python3 server.py
 ```
-Open `http://localhost:4173` on desktop or mobile viewport.
-
-## Team Tag Configuration
-Edit `TEAM_TAG` in `js/config.js` (or pass `?tag=your-team-tag` in the URL) to attribute all waitlist clicks and hour-one telemetry.
-
-## Deploy Live in 30 Seconds
-- **Vercel**: Run `npx vercel --prod` from this folder (automatically serves static files + `/api/track` telemetry).
-- **Netlify Drop**: Drag this folder into `app.netlify.com/drop`.
+Open `http://localhost:4173` (or `http://localhost:4173/?mode=cyber`).
