@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Brand Jam Jar · Built with Jammie</title>
+  <meta name="description" content="3 taps. 15 seconds. Get your brand's official Jam Flavor, Marketing Nutrition Facts & Creative Director Roast. Built with Jammie." />
+  <meta property="og:title" content="What Flavor Is Your Brand's Chaos? · Jammie" />
+  <meta property="og:description" content="3 taps. 15 seconds. Get your Brand Jam Jar & compare chaos scores with founders." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="cyber-mode">
+  <div class="app-shell">
+    <!-- Top Jammie Pill Nav -->
+    <header class="topbar">
+      <a class="brand-badge" href="https://jammie.ai" target="_blank" rel="noopener" aria-label="Built with Jammie">
+        <svg class="jar-icon" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#059669" />
+          <g transform="translate(8.96 8.96) scale(0.72)" fill="#FFF4E2">
+            <g transform="rotate(-8 32 32)">
+              <path fill-rule="evenodd" d="M13.5 13h37a3.5 3.5 0 0 1 3.5 3.5v0a3.5 3.5 0 0 1 -3.5 3.5h-37a3.5 3.5 0 0 1 -3.5 -3.5v0a3.5 3.5 0 0 1 3.5 -3.5Z M19 22h26a13 13 0 0 1 13 13v2a13 13 0 0 1 -13 13h-26a13 13 0 0 1 -13 -13v-2a13 13 0 0 1 13 -13Z M14.5 36a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z M33.5 36a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z M20.4 37.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z M39.4 37.5a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z" />
+            </g>
+          </g>
+        </svg>
+        <span class="brand-wordmark">jammie</span>
+        <span class="brand-sub">WEB TOY</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="soundToggle" class="sound-btn on" type="button" title="Toggle sound" aria-label="Toggle sound">
+          <i></i><i></i><i></i><i></i>
+        </button>
+        <a id="topWaitlistBtn" class="top-waitlist-btn" href="https://jammie.ai/waitlist" target="_blank" rel="noopener">
+          Join waitlist →
+        </a>
+      </div>
+    </header>
+
+    <!-- 2-Mode Switcher: Brand Jam Jar vs Dark Cyberpunk Retention Audit -->
+    <nav class="mode-switch" aria-label="Experience mode">
+      <button id="modeJamBtn" class="mode-tab active" type="button">🍓 BRAND JAM JAR</button>
+      <button id="modeCyberBtn" class="mode-tab cyber-tab" type="button">⚡ CYBER-AUDIT // DARK</button>
+    </nav>
+
+    <!-- Friend Duel Challenge Banner (only visible when opened via ?vs= link) -->
+    <div id="duelBanner" class="duel-banner hidden" role="region" aria-label="Brand Duel Challenge">
+      <span class="duel-pill">⚔️ BRAND DUEL</span>
+      <p id="duelText"></p>
+    </div>
+
+    <!-- Hero -->
+    <section id="heroSection" class="hero">
+      <div class="edition-tag" id="editionTag">🍓 DEC 2026 · ZERO SIGN-UP · 15 SEC</div>
+      <h1 id="heroTitle">WHAT FLAVOR IS YOUR <span class="accent">BRAND'S CHAOS?</span></h1>
+      <p id="heroSub" class="sub">3 taps, zero sign-up. Get your brand's collectible Jam Jar, Marketing Nutrition Facts &amp; Creative Director roast.</p>
+    </section>
+
+    <!-- Workbench (3-Tap Builder) -->
+    <main id="builderView" class="workbench">
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">0</span> Brand or founder name</span>
+          <span class="step-hint">optional · 1 word</span>
+        </div>
+        <div class="brand-input-row">
+          <input id="brandNameInput" class="brand-input" type="text" maxlength="24" placeholder="e.g. Brew & Chaos" autocomplete="off" />
+          <button id="diceBtn" class="dice-btn" type="button" title="Random brand name">🎲 Random</button>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">1</span> What do you actually run?</span>
+          <span class="step-hint">tap 1</span>
+        </div>
+        <div id="catGrid" class="chip-grid cols-3"></div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">2</span> Your 11:47 PM marketing crime</span>
+          <span class="step-hint">tap 1</span>
+        </div>
+        <div id="crimeGrid" class="chip-grid"></div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">3</span> What's holding it together?</span>
+          <span class="step-hint">tap 1</span>
+        </div>
+        <div id="fuelGrid" class="chip-grid"></div>
+      </div>
+
+      <div class="mix-cta-wrap">
+        <button id="mixBtn" class="mix-btn" type="button">
+          <span>POP &amp; MIX MY JAM</span>
+          <span>→</span>
+        </button>
+        <div class="mix-sub">No email. No login. Instant share card for WhatsApp &amp; LinkedIn.</div>
+      </div>
+    </main>
+
+    <!-- Mixing Animation Stage -->
+    <section id="mixingView" class="mixing-stage hidden" aria-live="polite">
+      <svg class="mixing-jar-anim" viewBox="0 0 120 135" aria-hidden="true">
+        <rect x="22" y="10" width="76" height="20" rx="9" fill="#F5A54A" stroke="#1E1412" stroke-width="4" />
+        <rect x="14" y="30" width="92" height="94" rx="22" fill="#059669" stroke="#1E1412" stroke-width="4.5" />
+        <rect x="26" y="64" width="68" height="44" rx="8" fill="#FFF4E2" stroke="#1E1412" stroke-width="3" />
+        <circle cx="44" cy="48" r="8" fill="#FFF4E2" stroke="#1E1412" stroke-width="3" />
+        <circle cx="76" cy="48" r="8" fill="#FFF4E2" stroke="#1E1412" stroke-width="3" />
+        <circle cx="45" cy="48" r="3.5" fill="#1E1412" />
+        <circle cx="77" cy="48" r="3.5" fill="#1E1412" />
+      </svg>
+      <h2>SHAKING YOUR JAR...</h2>
+      <p id="mixingStatus">Calculating Founder Delusion %</p>
+    </section>
+
+    <!-- Result View -->
+    <section id="resultView" class="result-view hidden">
+      <div class="result-layout">
+        <div class="result-main">
+          <article class="result-card">
+            <div class="result-top-bar">
+              <span id="resBatch">BATCH #202642</span>
+              <span id="resRarity" class="rarity-pill">TOP 3.8% UNHINGED</span>
+            </div>
+
+            <div class="result-hero">
+              <div id="resJarMount" class="result-jar-wrap"></div>
+              <div>
+                <div id="resKicker" class="flavor-kicker">BREW &amp; CHAOS · D2C</div>
+                <h2 id="resFlavorName" class="flavor-name">MIDNIGHT DELULU RASPBERRY</h2>
+                <p id="resTagline" class="flavor-tagline"></p>
+                <div class="chaos-meter">
+                  <div class="chaos-row">
+                    <span>CHAOS LEVEL</span>
+                    <span id="resChaosVal">88 / 100</span>
+                  </div>
+                  <div class="chaos-track">
+                    <div id="resChaosBar" class="chaos-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collab Duel Result (only if ?vs= was provided) -->
+            <div id="collabBox" class="collab-box hidden">
+              <div class="collab-head">
+                <span id="collabBadge" class="collab-badge">⚔️ BRAND COLLAB VERDICT</span>
+                <span id="collabScore" class="collab-score">92%</span>
+              </div>
+              <p id="collabPitch"></p>
+            </div>
+
+            <!-- Nutrition Facts -->
+            <div class="nutrition-box">
+              <div class="nutrition-header">
+                <h3>MARKETING NUTRITION FACTS</h3>
+                <span>Serving: 1 Launch</span>
+              </div>
+              <div id="nutritionRows"></div>
+
+              <div class="roast-box">
+                <div class="roast-kicker">🔥 CREATIVE DIRECTOR ROAST</div>
+                <p id="resRoast" class="roast-quote"></p>
+                <p id="resMeta" class="roast-meta"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="result-side">
+          <!-- One-Tap Viral Share Panel -->
+          <section class="share-panel" aria-label="Share your jar">
+            <h3>SEND IT TO THE GROUP CHAT</h3>
+            <p class="share-sub">Challenge a founder friend — they land straight on the toy and get a Collab Score against your jar.</p>
+            <div class="share-grid">
+              <button id="shareWaBtn" class="share-btn wa" type="button">💬 WhatsApp</button>
+              <button id="shareLiBtn" class="share-btn li" type="button">in LinkedIn</button>
+              <button id="downloadCardBtn" class="share-btn dl" type="button">🖼️ Save Share Card</button>
+              <button id="copyLinkBtn" class="share-btn copy" type="button">🔗 Copy Duel Link</button>
+            </div>
+          </section>
+
+          <!-- Jammie Waitlist Off-ramp -->
+          <section class="waitlist-card">
+            <h3>EVERY BIG BRAND STARTED AS A JAM SESSION.</h3>
+            <p id="waitlistCopy">Jammie is the AI teammate that drafts your daily ads, reels &amp; storefront fixes—so you only bring the madness.</p>
+            <a id="resultWaitlistBtn" class="waitlist-cta" href="https://jammie.ai/waitlist" target="_blank" rel="noopener">
+              <span>Join Jammie's Waitlist</span>
+              <span>→</span>
+            </a>
+          </section>
+
+          <div class="dare-strip">
+            <strong>🎯 Today's 5-Second Brand Dare</strong>
+            <span id="dailyDareText"></span>
+          </div>
+
+          <div class="remix-row">
+            <button id="remixBtn" class="remix-btn" type="button">↺ Mix another brand jar</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         DARK CYBERPUNK BRAND RETENTION & SCROLL-STOP AUDIT
+         =================================================== -->
+    <main id="cyberBuilderView" class="cyber-workbench hidden">
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">01</span> Brand Website URL (Live Scan)</span>
+          <span class="step-hint">ANALYZES REAL SITE HTML</span>
+        </div>
+        <input id="cyberUrlInput" class="cyber-input" type="url" placeholder="https://yourbrand.com (e.g. https://jammie.ai)" style="margin-bottom:8px;" />
+        <input id="cyberBrandInput" class="cyber-input" type="text" maxlength="28" placeholder="Brand name (optional — auto-detected from URL)" style="margin-bottom:8px;" />
+        <textarea id="cyberHookInput" class="cyber-input cyber-textarea" maxlength="180" placeholder="Optional: override headline or paste your ad hook (leave blank to scan site H1)..."></textarea>
+        <div class="preset-row" id="cyberPresetRow"></div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">02</span> Where Customers Find You</span>
+          <span class="step-hint">ATTENTION WINDOW</span>
+        </div>
+        <div id="cyberChannelGrid" class="chip-grid"></div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">03</span> How You Sell &amp; Retain Buyers</span>
+          <span class="step-hint">REPEAT-BUY RATE</span>
+        </div>
+        <div id="cyberOfferGrid" class="chip-grid"></div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-title"><span class="step-num">04</span> How Often You Show Up</span>
+          <span class="step-hint">RECALL DECAY</span>
+        </div>
+        <div id="cyberCadenceGrid" class="chip-grid cols-3"></div>
+      </div>
+
+      <div class="mix-cta-wrap">
+        <button id="cyberRunBtn" class="cyber-run-btn" type="button">
+          SCAN URL &amp; DIAGNOSE BUSINESS →
+        </button>
+        <div id="cyberScanStatus" class="mix-sub" style="color:#9CA3AF;">Fetches real page headline, CTAs, social proof &amp; retention gaps.</div>
+      </div>
+    </main>
+
+    <!-- Cyber Result View -->
+    <section id="cyberResultView" class="result-view hidden">
+      <div class="result-layout">
+        <div class="result-main">
+          <article class="cyber-result-card">
+            <div class="cyber-hud-bar">
+              <span id="cyberResBrand" style="color:#38BDF8;">AUDIT // YOUR BRAND</span>
+              <span id="cyberResGrade" class="cyber-grade-pill">LEAKING CUSTOMERS</span>
+            </div>
+
+            <!-- Live URL Snapshot -->
+            <div id="siteSnapshotBox" class="cyber-section hidden">
+              <div class="cyber-sec-title">
+                <span>🔍 LIVE SITE SNAPSHOT (EXTRACTED FROM URL)</span>
+                <span id="snapshotMetaPill" class="formula-pill">200 OK</span>
+              </div>
+              <div id="snapshotContent" class="snapshot-body"></div>
+            </div>
+
+            <div class="cyber-kpi-grid" id="cyberKpiGrid"></div>
+
+            <div class="cyber-chart-grid">
+              <!-- Attention Survival Curve -->
+              <div class="cyber-section">
+                <div class="cyber-sec-title">
+                  <span>📉 HOW FAST VISITORS SCROLL PAST (FIRST 12 SECONDS)</span>
+                  <span class="formula-pill">S(t) = exp(-(t/λ)^1.35)</span>
+                </div>
+                <svg id="attentionChartSvg" class="cyber-chart-svg" viewBox="0 0 560 175"></svg>
+              </div>
+
+              <!-- Retention Curve -->
+              <div class="cyber-section">
+                <div class="cyber-sec-title">
+                  <span>📈 90-DAY CUSTOMER RETENTION: NOW VS WITH JAMMIE</span>
+                  <span class="formula-pill">R(t) = (1-c)e^(-λt) + c</span>
+                </div>
+                <svg id="retentionChartSvg" class="cyber-chart-svg" viewBox="0 0 560 185"></svg>
+              </div>
+            </div>
+
+            <div class="cyber-diag-grid">
+              <!-- Root Causes -->
+              <div class="cyber-section">
+                <div class="cyber-sec-title">
+                  <span>⚠️ WHY CUSTOMERS LEAVE &amp; WHAT YOU'RE PROBABLY DOING WRONG</span>
+                  <span id="cyberEntropyTag" class="formula-pill">CLARITY AUDIT</span>
+                </div>
+                <div id="cyberReasonsList" class="reason-list"></div>
+              </div>
+
+              <!-- Patch Protocols + How Jammie Fixes It -->
+              <div class="cyber-section">
+                <div class="cyber-sec-title">
+                  <span>✅ WHAT TO FIX RIGHT NOW + HOW JAMMIE SOLVES IT</span>
+                  <span class="formula-pill">ACTION PLAN</span>
+                </div>
+                <div id="cyberPatchesList" class="patch-list"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="result-side">
+          <section class="cyber-share-panel">
+            <h3>EXPORT CYBER-AUDIT CARD</h3>
+            <p class="share-sub">Challenge another founder to beat your Scroll-Stop % &amp; 30-Day Retention Score.</p>
+            <div class="share-grid">
+              <button id="cyberWaBtn" class="share-btn wa" type="button">💬 WhatsApp</button>
+              <button id="cyberLiBtn" class="share-btn li" type="button">in LinkedIn</button>
+              <button id="cyberDlBtn" class="share-btn dl" type="button">🖼️ Save HUD Card</button>
+              <button id="cyberCopyBtn" class="share-btn copy" type="button">🔗 Copy Audit Link</button>
+            </div>
+          </section>
+
+          <section class="cyber-waitlist-card">
+            <h3>PATCH YOUR RETENTION WITH JAMMIE.</h3>
+            <p id="cyberWaitlistCopy">Jammie reads your store, ads, and customer reviews—then drafts daily pattern-interrupt hooks, retention email rituals, and storefront fixes automatically.</p>
+            <a id="cyberWaitlistBtn" class="cyber-waitlist-cta" href="https://jammie.ai/waitlist" target="_blank" rel="noopener">
+              <span>Deploy Jammie (Join Waitlist)</span>
+              <span>→</span>
+            </a>
+          </section>
+
+          <div class="remix-row">
+            <button id="cyberRemixBtn" class="cyber-remix-btn" type="button">↺ Audit another brand or hook</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>Built with <strong>Jammie</strong> · The Next Bet Challenge · Zero data stored</div>
+      <div class="footer-links">
+        <button id="openStatsBtn" class="stats-pill" type="button">📊 Live Loop Telemetry</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Judge / Builder Telemetry Modal -->
+  <div id="statsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="statsTitle">HOUR-ONE LOOP TELEMETRY</h3>
+        <button id="closeStatsBtn" class="close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-2); margin:0 0 12px;">
+        Real browser-session &amp; beacon counters (zero fake/bot data). Team tag: <strong id="statsTag"></strong>
+      </p>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div style="font-family:var(--mono); font-size:11px; color:var(--ink-2); margin-bottom:6px;">RECENT REAL EVENTS</div>
+      <div id="recentEventsList" style="font-family:var(--mono); font-size:11px; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:8px 10px; max-height:150px; overflow:auto;"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
