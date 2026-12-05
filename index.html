@@ -390,6 +390,83 @@
       </div>
     </section>
 
+    <!-- ===================================================
+         SIGNAL-ONLY INTERACTIVE HUB (HOOK LAB, A/B GAME, JAMMIE MATRIX)
+         =================================================== -->
+    <section id="engagementHub" class="signal-hub" aria-label="Interactive Brand Growth Lab">
+      <div class="hub-grid-2">
+        <!-- 1. Live 5-Second Hook Tester -->
+        <article class="hub-card">
+          <div class="hub-head">
+            <span class="hub-kicker">⚡ LIVE HOOK TESTER</span>
+            <span id="liveHookBadge" class="hub-pill">TYPE TO TEST</span>
+          </div>
+          <h2>WOULD PEOPLE SCROLL PAST YOUR AD LINE?</h2>
+          <p class="hub-sub">Type any reel opener, subject line, or hero headline—scored live in real time.</p>
+          <input id="liveHookInput" class="cyber-input" type="text" maxlength="140" value="Premium quality skincare solutions designed to elevate your routine" placeholder="Type an ad hook or headline..." />
+          <div class="preset-row" id="hookTesterPresets"></div>
+          <div class="hook-score-row">
+            <div class="hook-stat">
+              <span class="hs-lbl">STOP-SCROLL SCORE</span>
+              <strong id="liveHookScore" class="hs-val">34 / 100</strong>
+            </div>
+            <div class="hook-stat">
+              <span class="hs-lbl">1.7s SURVIVAL</span>
+              <strong id="liveHookSurvival" class="hs-val">28%</strong>
+            </div>
+            <div class="hook-stat">
+              <span class="hs-lbl">FLUFF / BUZZWORDS</span>
+              <strong id="liveHookFluff" class="hs-val">4 found</strong>
+            </div>
+          </div>
+          <div id="liveHookVerdict" class="hook-verdict-box"></div>
+        </article>
+
+        <!-- 2. 3-Round Scroll-Winner Mini-Game -->
+        <article class="hub-card">
+          <div class="hub-head">
+            <span class="hub-kicker">🎯 MARKETER INSTINCT DUEL</span>
+            <span id="abScorePill" class="hub-pill">SCORE: 0 / 3</span>
+          </div>
+          <h2>GUESS WHICH HOOK WINS THE FEED</h2>
+          <p class="hub-sub">3 real A/B brand pairs. Pick the line that holds attention past 1.7 seconds.</p>
+          <div id="abGameMount" class="ab-game-mount"></div>
+          <div id="abFinalBar" class="ab-final-bar hidden">
+            <span id="abFinalText"></span>
+            <div class="ab-final-btns">
+              <button id="abShareBtn" class="bm-mini-btn" type="button">💬 Share Score</button>
+              <button id="abResetBtn" class="bm-mini-btn" type="button">↺ Play Again</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 3. Interactive Jammie 8-Card Capability Explorer -->
+      <article class="hub-card jammie-matrix-card">
+        <div class="hub-head">
+          <span class="hub-kicker">🍯 HOW JAMMIE HANDLES THE BORING BITS</span>
+          <span class="hub-pill">NOTHING SHIPS WITHOUT YOUR YES</span>
+        </div>
+        <div class="matrix-layout">
+          <div>
+            <h2>EVERY MORNING AT 9 AM, JAMMIE DRAFTS YOUR NEXT MOVE.</h2>
+            <p class="hub-sub">Tap any channel below to see what Jammie builds from your store, ads, and customer reviews.</p>
+            <div id="jammieCapTabs" class="cap-tabs-grid"></div>
+          </div>
+          <div id="jammieCapPreview" class="cap-preview-box"></div>
+        </div>
+      </article>
+
+      <!-- 4. Collectible Flavor Showcase Strip -->
+      <article class="hub-card">
+        <div class="hub-head">
+          <span class="hub-kicker">🍓 12 COLLECTIBLE BRAND FLAVORS</span>
+          <button id="jumpToTopBtn" class="bm-mini-btn" type="button">Mix Yours Above ↑</button>
+        </div>
+        <div id="flavorShowcaseGrid" class="flavor-showcase-grid"></div>
+      </article>
+    </section>
+
     <footer class="site-footer">
       <div>Built with <strong>Jammie</strong> · Free Public Web Toy &amp; Brand Audit · Zero data stored</div>
       <div class="footer-links">

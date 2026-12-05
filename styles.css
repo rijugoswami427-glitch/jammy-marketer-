@@ -2150,3 +2150,412 @@ body.cyber-mode .share-btn.bm {
   border-color: rgba(52, 211, 153, 0.5);
   color: #6EE7B7;
 }
+
+/* =========================================================
+   SIGNAL-ONLY INTERACTIVE HUB (BELOW MAIN BUILDER)
+   ========================================================= */
+.signal-hub {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hub-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 1024px) {
+  .hub-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.hub-card {
+  background: #11131B;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.hub-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #34D399;
+}
+
+.hub-pill {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #9CA3AF;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.hub-card h2 {
+  font-family: var(--display);
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 900;
+  line-height: 0.95;
+  margin: 0 0 6px;
+  color: #F9FAFB;
+  text-transform: uppercase;
+}
+
+.hub-sub {
+  font-size: 13px;
+  color: #9CA3AF;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+
+/* Live Hook Tester */
+.hook-score-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .hook-score-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hook-stat {
+  background: #0B0D13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+.hs-lbl {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: #9CA3AF;
+  margin-bottom: 3px;
+}
+
+.hs-val {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: #F9FAFB;
+}
+
+.hs-val.good { color: #34D399; }
+.hs-val.warn { color: #FCD34D; }
+.hs-val.sky { color: #38BDF8; }
+
+.hook-verdict-box {
+  margin-top: 10px;
+  background: #151822;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 12.5px;
+  color: #D1D5DB;
+  line-height: 1.45;
+}
+
+.hook-verdict-box strong {
+  color: #34D399;
+}
+
+/* 3-Round A/B Scroll-Winner Game */
+.ab-game-mount {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab-round {
+  background: #0D0F16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 11px;
+}
+
+.ab-round-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #9CA3AF;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ab-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+@media (min-width: 560px) {
+  .ab-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ab-opt {
+  text-align: left;
+  background: #161923;
+  color: #E5E7EB;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ab-opt:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.ab-opt.winner {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.65);
+  color: #F9FAFB;
+}
+
+.ab-opt.loser {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #9CA3AF;
+}
+
+.ab-explain {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #9CA3AF;
+  line-height: 1.38;
+}
+
+.ab-final-bar {
+  margin-top: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #F9FAFB;
+}
+
+.ab-final-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* Interactive Jammie 8-Card Capability Matrix */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .matrix-layout {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+}
+
+.cap-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 600px) {
+  .cap-tabs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cap-tab {
+  text-align: left;
+  background: #161923;
+  color: #D1D5DB;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 11px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cap-tab:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+.cap-tab.active {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.6);
+  color: #FFFFFF;
+}
+
+.cap-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #34D399;
+  margin-bottom: 2px;
+}
+
+.cap-name {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.cap-preview-box {
+  background: #0B0D13;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cap-preview-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #38BDF8;
+  font-weight: 700;
+}
+
+.cap-preview-title {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 900;
+  margin: 4px 0 6px;
+  color: #F9FAFB;
+  text-transform: uppercase;
+}
+
+.cap-preview-desc {
+  font-size: 13.5px;
+  color: #D1D5DB;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+.cap-example-card {
+  background: #141722;
+  border-left: 3px solid #10B981;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #E5E7EB;
+  line-height: 1.42;
+}
+
+.cap-example-card strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #34D399;
+  margin-bottom: 3px;
+}
+
+/* Collectible Flavor Preview Strip */
+.flavor-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .flavor-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .flavor-showcase-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.flavor-mini-card {
+  background: #0D0F16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fmc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.fmc-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fmc-rarity {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: #7DD3FC;
+  font-weight: 700;
+}
+
+.fmc-name {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 0.96;
+  color: #F9FAFB;
+}
+
+.fmc-roast {
+  font-size: 12px;
+  color: #9CA3AF;
+  line-height: 1.38;
+  margin: 0;
+}

@@ -3,6 +3,7 @@ import {
   CATEGORIES,
   CRIMES,
   FUELS,
+  FLAVORS,
   SAMPLE_BRANDS,
   generateBrandJam,
   decodeVsToken,
@@ -1164,4 +1165,328 @@ function initBookmarks() {
   });
 }
 
+/* =========================================================
+   SIGNAL-ONLY INTERACTIVE HUB (HOOK LAB, A/B GAME, JAMMIE MATRIX)
+   ========================================================= */
+const HOOK_TESTER_SAMPLES = [
+  { label: 'Generic Skincare', text: 'Premium quality skincare solutions designed to elevate your routine' },
+  { label: 'Specific Proof', text: 'Why 73% of sunscreens pill under makeup (and our 1-step fix)' },
+  { label: 'Founder Story', text: 'We threw away ₹40,000 of packaging before shipping 1 box. Here is why:' },
+  { label: 'Flash Discount Trap', text: '20% OFF EVERYTHING — BEST DEAL OF THE SEASON!!' },
+];
+
+const AB_ROUNDS = [
+  {
+    round: 'ROUND 01 · D2C SKINCARE',
+    a: 'Luxury sustainable skincare crafted for modern lifestyles',
+    b: 'Why 73% of barrier creams pill under sunscreen (fixed in 14 days)',
+    winner: 'b',
+    why: 'Option B names a specific pain + 73% proof + 14-day timeframe. Option A uses 4 generic adjectives people skip in 0.8s.',
+  },
+  {
+    round: 'ROUND 02 · OFFER FRAMING',
+    a: '20% OFF FLASH SALE — SHOP NOW BEFORE IT ENDS',
+    b: 'Try the 14-day starter kit. Not calmer? Keep it free.',
+    winner: 'b',
+    why: 'Risk-reversal converts first-time buyers without training your audience to wait for discount codes.',
+  },
+  {
+    round: 'ROUND 03 · FOUNDER REEL OPENER',
+    a: 'Hey guys! Quick update on our brand new launch today!',
+    b: 'We burned ₹40,000 on packaging nobody opened. Here is the fix:',
+    winner: 'b',
+    why: '94% of cold viewers swipe away on "Hey guys, quick update." A concrete mistake + money at stake forces curiosity.',
+  },
+];
+
+const JAMMIE_CAPABILITIES = [
+  {
+    num: '01',
+    name: 'Ads',
+    kicker: 'FRESH CREATIVES BEFORE FATIGUE HITS',
+    desc: 'Reads your winning & tired ads, then drafts fresh angles every morning so CPA never spikes silently.',
+    exampleTitle: 'MORNING DRAFT · META AD HOOK',
+    example: '"Stop paying ₹800 for a cleanser that strips your barrier in 3 washes—switch to the 2-ingredient oat milk gel."',
+  },
+  {
+    num: '02',
+    name: 'Social',
+    kicker: 'REELS, STORIES & POSTS SCRIPTED',
+    desc: 'Turns raw product moments and buyer questions into ready-to-shoot 30s scripts and shot lists.',
+    exampleTitle: 'MORNING DRAFT · 15S REEL OPENER',
+    example: '"Shot 1 (0:00–0:02): Pour jam on burnt toast. VO: Your homepage looks great—why are 81% of visitors bouncing?"',
+  },
+  {
+    num: '03',
+    name: 'Storefront',
+    kicker: 'FIXES THAT SELL WHAT THE AD PROMISED',
+    desc: 'Spots mismatches between your ad hook and landing page, then proposes bundle & hero fixes.',
+    exampleTitle: 'STOREFRONT PATCH · HERO CTA',
+    example: 'Replace "Explore Collection" with "Build Your 3-Step Starter Bundle (Save 15% + Free Shipping)" above the fold.',
+  },
+  {
+    num: '04',
+    name: 'Emails',
+    kicker: 'WELCOME, CART & DAY-14 WIN-BACK',
+    desc: 'Stops post-purchase silence by drafting habit-building Day-3 guides and Day-14 replenishment flows.',
+    exampleTitle: 'KLAVIYO FLOW · DAY-3 CHECK-IN',
+    example: '"Subject: 2 mistakes most first-time buyers make on Day 3 (and how to get 2x results from your kit)."',
+  },
+  {
+    num: '05',
+    name: 'Customers',
+    kicker: 'MINES YOUR REVIEWS FOR REAL HOOKS',
+    desc: 'Reads Judge.me reviews & surveys to pull exact buyer phrasing into headlines and ads.',
+    exampleTitle: 'REVIEW INSIGHT · 48 MENTIONS',
+    example: 'Customers don\'t buy for "clean ingredients"—they buy because "my skin stopped flaking in 4 days." Lead with that.',
+  },
+  {
+    num: '06',
+    name: 'Creators',
+    kicker: 'BRIEFS & SHOT LISTS READY TO SEND',
+    desc: 'Packages clear 1-page creator briefs and gifting lists without 40 Slack back-and-forths.',
+    exampleTitle: 'CREATOR BRIEF · UGC HOOKS',
+    example: '3 exact opening lines + unboxing checklist ready to forward to 10 micro-creators today.',
+  },
+  {
+    num: '07',
+    name: 'AI Answers',
+    kicker: 'SHOW UP WHEN BUYERS ASK CLAUDE OR CHATGPT',
+    desc: 'Audits what AI assistants say about your brand and suggests the comparison pages that win citations.',
+    exampleTitle: 'AI SEARCH GAP · DISCOVERED',
+    example: 'Add a clear FAQ + ingredients comparison table so AI tools recommend your brand for "sensitive skin starter kit."',
+  },
+  {
+    num: '08',
+    name: "Let's Jam",
+    kicker: 'HUMAN STRATEGISTS WHEN IT IS BIGGER',
+    desc: 'Need a full campaign overhaul? Hand off Jammie drafts to real brand humans—nothing ships without your yes.',
+    exampleTitle: 'HUMAN-IN-THE-LOOP WORKFLOW',
+    example: 'Approve drafts in 1 tap on Slack or Claude, edit inline, or tap "Let\'s Jam" for full creative execution.',
+  },
+];
+
+function initHookTester() {
+  const input = document.getElementById('liveHookInput');
+  const presets = document.getElementById('hookTesterPresets');
+  const scoreEl = document.getElementById('liveHookScore');
+  const survEl = document.getElementById('liveHookSurvival');
+  const fluffEl = document.getElementById('liveHookFluff');
+  const badgeEl = document.getElementById('liveHookBadge');
+  const verdictEl = document.getElementById('liveHookVerdict');
+  if (!input || !presets) return;
+
+  const evaluate = () => {
+    const text = input.value.trim();
+    const audit = runCyberBrandAudit({ hookText: text || 'Premium quality brand solutions' });
+    const stop = audit.math.scrollStopPct;
+    const surv = audit.math.t17SurvivalPct;
+    const filler = audit.math.fillerPct;
+
+    scoreEl.textContent = `${stop} / 100`;
+    scoreEl.className = `hs-val ${stop >= 68 ? 'good' : 'warn'}`;
+    survEl.textContent = `${surv}%`;
+    survEl.className = 'hs-val sky';
+    fluffEl.textContent = `${filler}% fluff`;
+    fluffEl.className = `hs-val ${filler <= 12 ? 'good' : 'warn'}`;
+    badgeEl.textContent = stop >= 70 ? 'STRONG HOOK' : stop >= 52 ? 'NEEDS PUNCH' : 'EASY SCROLL-PAST';
+
+    const reason = audit.scrollPastReasons[0];
+    const fix = audit.retentionFixes[0];
+    verdictEl.innerHTML = `<strong>Diagnosis:</strong> ${escapeHtml(reason.title)} — ${escapeHtml(reason.detail)}<br/><strong>Quick Upgrade:</strong> ${escapeHtml(fix.rewrite)}`;
+  };
+
+  presets.innerHTML = '';
+  HOOK_TESTER_SAMPLES.forEach((s) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'preset-pill';
+    btn.textContent = s.label;
+    btn.addEventListener('click', () => {
+      playTap();
+      input.value = s.text;
+      evaluate();
+      trackEvent('hook_tester_used', { sample: s.label });
+    });
+    presets.appendChild(btn);
+  });
+
+  input.addEventListener('input', evaluate);
+  evaluate();
+}
+
+function initAbGame() {
+  const mount = document.getElementById('abGameMount');
+  const scorePill = document.getElementById('abScorePill');
+  const finalBar = document.getElementById('abFinalBar');
+  const finalText = document.getElementById('abFinalText');
+  const resetBtn = document.getElementById('abResetBtn');
+  const shareBtn = document.getElementById('abShareBtn');
+  if (!mount) return;
+
+  let picks = {};
+
+  const render = () => {
+    const answered = Object.keys(picks).length;
+    const score = AB_ROUNDS.reduce((acc, r, idx) => acc + (picks[idx] === r.winner ? 1 : 0), 0);
+    scorePill.textContent = `SCORE: ${score} / ${AB_ROUNDS.length}`;
+
+    mount.innerHTML = '';
+    AB_ROUNDS.forEach((r, idx) => {
+      const card = document.createElement('div');
+      card.className = 'ab-round';
+      const chosen = picks[idx];
+      card.innerHTML = `<div class="ab-round-lbl"><span>${r.round}</span><span>${chosen ? (chosen === r.winner ? '✓ CORRECT' : '✕ FOOLED BY FLUFF') : 'TAP WINNER'}</span></div>`;
+
+      const pair = document.createElement('div');
+      pair.className = 'ab-pair';
+      ['a', 'b'].forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ab-opt';
+        btn.textContent = `${opt.toUpperCase()}: "${r[opt]}"`;
+        if (chosen) {
+          btn.disabled = true;
+          if (opt === r.winner) btn.classList.add('winner');
+          else if (opt === chosen) btn.classList.add('loser');
+        }
+        btn.addEventListener('click', () => {
+          playTap();
+          picks[idx] = opt;
+          if (Object.keys(picks).length === AB_ROUNDS.length) {
+            playJarPop();
+            trackEvent('ab_game_completed', {
+              score: AB_ROUNDS.reduce((a, rd, i) => a + (picks[i] === rd.winner ? 1 : 0), 0),
+            });
+          }
+          render();
+        });
+        pair.appendChild(btn);
+      });
+      card.appendChild(pair);
+
+      if (chosen) {
+        const exp = document.createElement('div');
+        exp.className = 'ab-explain';
+        exp.textContent = r.why;
+        card.appendChild(exp);
+      }
+      mount.appendChild(card);
+    });
+
+    if (answered === AB_ROUNDS.length) {
+      finalBar.classList.remove('hidden');
+      finalText.textContent =
+        score === 3
+          ? '🔥 3/3 — You spot scroll-stoppers instantly.'
+          : `${score}/3 — Generic buzzwords still sneak past. Let Jammie filter them.`;
+    } else {
+      finalBar.classList.add('hidden');
+    }
+  };
+
+  resetBtn?.addEventListener('click', () => {
+    playTap();
+    picks = {};
+    render();
+  });
+
+  shareBtn?.addEventListener('click', async () => {
+    const score = AB_ROUNDS.reduce((acc, r, idx) => acc + (picks[idx] === r.winner ? 1 : 0), 0);
+    const link = window.location.href.split('?')[0];
+    const msg = `I scored ${score}/3 on the 1.7s Scroll-Winner Marketer Duel. Can you spot which brand hooks actually convert? → ${link}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'Scroll-Winner Duel · Jammie', text: msg, url: link });
+        return;
+      } catch {
+        // fallback to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(msg);
+      showToast(`Copied your ${score}/3 score to share!`);
+    } catch {
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+  });
+
+  render();
+}
+
+function initJammieMatrix() {
+  const tabsEl = document.getElementById('jammieCapTabs');
+  const previewEl = document.getElementById('jammieCapPreview');
+  const showcaseEl = document.getElementById('flavorShowcaseGrid');
+  const jumpBtn = document.getElementById('jumpToTopBtn');
+  if (!tabsEl || !previewEl) return;
+
+  let activeIdx = 0;
+
+  const renderPreview = () => {
+    const cap = JAMMIE_CAPABILITIES[activeIdx];
+    tabsEl.querySelectorAll('.cap-tab').forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    previewEl.innerHTML = `
+      <div>
+        <div class="cap-preview-kicker">${cap.num} · ${cap.kicker}</div>
+        <h3 class="cap-preview-title">${cap.name}</h3>
+        <p class="cap-preview-desc">${cap.desc}</p>
+        <div class="cap-example-card">
+          <strong>${cap.exampleTitle}</strong>
+          ${escapeHtml(cap.example)}
+        </div>
+      </div>
+      <a class="waitlist-cta" href="${buildWaitlistUrl({ refCode: `cap_${cap.name.toLowerCase()}` })}" target="_blank" rel="noopener">
+        <span>Get ${cap.name} drafts with Jammie</span>
+        <span>→</span>
+      </a>
+    `;
+  };
+
+  tabsEl.innerHTML = '';
+  JAMMIE_CAPABILITIES.forEach((cap, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `cap-tab${idx === 0 ? ' active' : ''}`;
+    btn.innerHTML = `<span class="cap-num">${cap.num}</span><span class="cap-name">${cap.name}</span>`;
+    btn.addEventListener('click', () => {
+      playTap();
+      activeIdx = idx;
+      renderPreview();
+    });
+    tabsEl.appendChild(btn);
+  });
+  renderPreview();
+
+  if (showcaseEl) {
+    const featured = [FLAVORS[0], FLAVORS[1], FLAVORS[3], FLAVORS[7]];
+    showcaseEl.innerHTML = featured
+      .map(
+        (f) => `
+      <div class="flavor-mini-card">
+        <div class="fmc-top">
+          <span class="fmc-swatch" style="background:${f.color}"></span>
+          <span class="fmc-rarity">${f.rarity}</span>
+        </div>
+        <div class="fmc-name">${f.name}</div>
+        <p class="fmc-roast">"${f.roast}"</p>
+      </div>`
+      )
+      .join('');
+  }
+
+  jumpBtn?.addEventListener('click', () => {
+    playTap();
+    setMode('jam');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+function initEngagementHub() {
+  initHookTester();
+  initAbGame();
+  initJammieMatrix();
+}
+
 init();
+initEngagementHub();
