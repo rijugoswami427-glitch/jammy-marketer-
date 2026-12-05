@@ -38,9 +38,12 @@ SKY = "#38BDF8"
 AMBER = "#F59E0B"
 SLATE = "#94A3B8"
 
-FONT_BODY = "Helvetica Neue"
-FONT_MONO = "Menlo"
+FONT_BODY = "Arial"
+FONT_MONO = "DejaVu Sans Mono"
 FONT_DISP = "Arial Narrow"
+
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
 
 
 def new_slide(fig_w=13.333, fig_h=7.5):
@@ -89,7 +92,7 @@ def put_text(ax, x, y, text, fs=13, color=TEXT, bold=False, font=FONT_BODY, ha="
             if para.strip() == "":
                 lines.append("")
             else:
-                lines.extend(textwrap.wrap(para, width=wrap_chars))
+                lines.extend(textwrap.wrap(para, width=wrap_chars, break_on_hyphens=False))
         text = "\n".join(lines)
     ax.text(
         x, y, text,
