@@ -255,10 +255,10 @@ export function generateBrandJam({ brandName, catId, crimeId, fuelId }) {
   const rawChaos = 42 + crime.chaos + fuel.chaos + (h % 14);
   const chaosScore = Math.max(48, Math.min(99, rawChaos));
 
-  // Nutrition Facts % Daily Values (funny & tailored to inputs)
-  const delusion = Math.min(120, 58 + (fuel.id === 'delulu' ? 38 : fuel.chaos) + (h % 15));
-  const hooks = Math.min(100, 40 + crime.boost + ((h >> 3) % 21));
-  const anxiety = Math.min(100, 35 + crime.chaos * 2 + ((h >> 6) % 19));
+  // Nutrition Facts % Daily Values (all strictly bounded <= 99%)
+  const delusion = Math.min(99, 54 + (fuel.id === 'delulu' ? 30 : fuel.chaos) + (h % 14));
+  const hooks = Math.min(99, 40 + crime.boost + ((h >> 3) % 21));
+  const anxiety = Math.min(99, 35 + crime.chaos * 2 + ((h >> 6) % 19));
   const actualStrategy = Math.max(4, Math.min(34, 36 - Math.floor((chaosScore - 50) * 0.55) + ((h >> 9) % 7)));
 
   const secretIngredient = SECRET_INGREDIENTS[h % SECRET_INGREDIENTS.length];
