@@ -117,6 +117,17 @@ const els = {
   cyberWaitlistBtn: document.getElementById('cyberWaitlistBtn'),
   cyberWaitlistCopy: document.getElementById('cyberWaitlistCopy'),
   cyberRemixBtn: document.getElementById('cyberRemixBtn'),
+  // Bookmarks
+  openBookmarksBtn: document.getElementById('openBookmarksBtn'),
+  footerBookmarksBtn: document.getElementById('footerBookmarksBtn'),
+  bookmarksCount: document.getElementById('bookmarksCount'),
+  bookmarksModal: document.getElementById('bookmarksModal'),
+  closeBookmarksBtn: document.getElementById('closeBookmarksBtn'),
+  bookmarksList: document.getElementById('bookmarksList'),
+  bmShortcutHint: document.getElementById('bmShortcutHint'),
+  copyPublicSiteBtn: document.getElementById('copyPublicSiteBtn'),
+  bookmarkJamBtn: document.getElementById('bookmarkJamBtn'),
+  bookmarkCyberBtn: document.getElementById('bookmarkCyberBtn'),
 };
 
 let toastTimer = null;
@@ -970,6 +981,187 @@ function initCyberAudit(params) {
   if (params.get('mode') === 'cyber') {
     setMode('cyber');
   }
+
+  initBookmarks();
+}
+
+/* =========================================================
+   BOOKMARKS / SAVED BRAND JARS & AUDITS SHELF
+   ========================================================= */
+function readBookmarks() {
+  try {
+    const raw = localStorage.getItem(CONFIG.COLLECTION_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeBookmarks(list) {
+  try {
+    localStorage.setItem(CONFIG.COLLECTION_KEY, JSON.stringify(list.slice(0, 25)));
+  } catch {
+    // ignore storage errors
+  }
+  updateBookmarksBadge();
+}
+
+function updateBookmarksBadge() {
+  const count = readBookmarks().length;
+  if (els.bookmarksCount) {
+    els.bookmarksCount.textContent = String(count);
+  }
+}
+
+function saveCurrentBookmark(kind) {
+  const list = readBookmarks();
+  if (kind === 'jam' && state.result) {
+    const r = state.result;
+    const id = `jam_${r.brandName}_${r.flavor.id}`;
+    const entry = {
+      id,
+      kind: 'jam',
+      title: r.brandName,
+      subtitle: `${r.flavor.name} · ${r.chaosScore}/100 Chaos`,
+      shareUrl: getShareUrl(),
+      savedAt: new Date().toLocaleDateString(),
+      payload: r,
+    };
+    const filtered = list.filter((item) => item.id !== id);
+    filtered.unshift(entry);
+    writeBookmarks(filtered);
+    trackEvent('bookmark_saved', { kind: 'jam', flavor: r.flavor.id });
+    showToast(`Bookmarked ${r.brandName} Jam Jar!`);
+  } else if (kind === 'cyber' && state.cyber.audit) {
+    const a = state.cyber.audit;
+    const id = `cyber_${a.brandName}_${a.math.scrollStopPct}`;
+    const entry = {
+      id,
+      kind: 'cyber',
+      title: a.brandName,
+      subtitle: `${a.grade} · ${a.math.scrollStopPct}% Stop / ${a.math.r30}% D30`,
+      shareUrl: getCyberShareUrl(),
+      savedAt: new Date().toLocaleDateString(),
+      payload: a,
+    };
+    const filtered = list.filter((item) => item.id !== id);
+    filtered.unshift(entry);
+    writeBookmarks(filtered);
+    trackEvent('bookmark_saved', { kind: 'cyber', grade: a.grade });
+    showToast(`Bookmarked ${a.brandName} Audit!`);
+  }
+}
+
+function renderBookmarksModal() {
+  const list = readBookmarks();
+  if (list.length === 0) {
+    els.bookmarksList.innerHTML =
+      '<div class="bm-empty">No saved brands yet. Mix a Brand Jam Jar or scan a URL, then click <strong>📌 Bookmark</strong> to save it here.</div>';
+    return;
+  }
+  els.bookmarksList.innerHTML = '';
+  list.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = 'bm-item';
+
+    const info = document.createElement('div');
+    info.className = 'bm-item-info';
+    info.innerHTML = `
+      <div class="bm-item-kind">${item.kind === 'cyber' ? '⚡ URL AUDIT' : '🍓 JAM JAR'} · ${escapeHtml(item.savedAt)}</div>
+      <div class="bm-item-title">${escapeHtml(item.title)}</div>
+      <div class="bm-item-sub">${escapeHtml(item.subtitle)}</div>
+    `;
+
+    const actions = document.createElement('div');
+    actions.className = 'bm-item-actions';
+
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'bm-mini-btn';
+    openBtn.textContent = 'Open';
+    openBtn.addEventListener('click', () => {
+      els.bookmarksModal.classList.add('hidden');
+      if (item.kind === 'cyber') {
+        setMode('cyber');
+        renderCyberAudit(item.payload);
+        els.cyberBuilderView.classList.add('hidden');
+        els.heroSection.classList.add('hidden');
+        els.cyberResultView.classList.remove('hidden');
+      } else {
+        setMode('jam');
+        renderResult(item.payload);
+        els.builderView.classList.add('hidden');
+        els.heroSection.classList.add('hidden');
+        els.resultView.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'bm-mini-btn';
+    copyBtn.textContent = 'Link';
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(item.shareUrl);
+        showToast('Saved bookmark link copied!');
+      } catch {
+        prompt('Copy link:', item.shareUrl);
+      }
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'bm-mini-btn';
+    delBtn.textContent = '✕';
+    delBtn.title = 'Remove bookmark';
+    delBtn.addEventListener('click', () => {
+      const next = readBookmarks().filter((b) => b.id !== item.id);
+      writeBookmarks(next);
+      renderBookmarksModal();
+    });
+
+    actions.append(openBtn, copyBtn, delBtn);
+    row.append(info, actions);
+    els.bookmarksList.appendChild(row);
+  });
+}
+
+function initBookmarks() {
+  updateBookmarksBadge();
+  const isMac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || '');
+  if (els.bmShortcutHint) {
+    els.bmShortcutHint.textContent = isMac
+      ? 'Press Cmd + D on Mac (or Share -> Add to Home Screen on phone) to bookmark this tool.'
+      : 'Press Ctrl + D in your browser (or Menu -> Add to Home Screen on mobile) to bookmark this tool.';
+  }
+
+  const openFn = () => {
+    playTap();
+    renderBookmarksModal();
+    els.bookmarksModal.classList.remove('hidden');
+  };
+
+  els.openBookmarksBtn?.addEventListener('click', openFn);
+  els.footerBookmarksBtn?.addEventListener('click', openFn);
+  els.closeBookmarksBtn?.addEventListener('click', () => els.bookmarksModal.classList.add('hidden'));
+  els.bookmarksModal?.addEventListener('click', (e) => {
+    if (e.target === els.bookmarksModal) els.bookmarksModal.classList.add('hidden');
+  });
+
+  els.bookmarkJamBtn?.addEventListener('click', () => saveCurrentBookmark('jam'));
+  els.bookmarkCyberBtn?.addEventListener('click', () => saveCurrentBookmark('cyber'));
+
+  els.copyPublicSiteBtn?.addEventListener('click', async () => {
+    const publicUrl = window.location.href.split('?')[0];
+    try {
+      await navigator.clipboard.writeText(publicUrl);
+      showToast('Public website URL copied!');
+    } catch {
+      prompt('Copy website URL:', publicUrl);
+    }
+  });
 }
 
 init();

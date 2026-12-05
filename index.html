@@ -3,12 +3,48 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Brand Jam Jar · Built with Jammie</title>
-  <meta name="description" content="3 taps. 15 seconds. Get your brand's official Jam Flavor, Marketing Nutrition Facts & Creative Director Roast. Built with Jammie." />
-  <meta property="og:title" content="What Flavor Is Your Brand's Chaos? · Jammie" />
-  <meta property="og:description" content="3 taps. 15 seconds. Get your Brand Jam Jar & compare chaos scores with founders." />
+  <title>Brand Jam Jar &amp; Website Retention Audit · Free Brand Marketing Toy by Jammie</title>
+  <meta name="description" content="Free 15-second brand marketing toy and live website retention scanner. Discover your Brand Jam Flavor, Marketing Nutrition Facts, and why customers scroll past your URL—zero sign-up." />
+  <meta name="keywords" content="brand marketing toy, website retention audit, why customers scroll past, conversion optimization tool, jammie ai, brand jam jar, d2c growth tool, founder marketing audit" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rijugoswami427-glitch.github.io/jammy-marketer-/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- OpenGraph / LinkedIn / WhatsApp Preview -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Brand Jam Jar · Built with Jammie" />
+  <meta property="og:url" content="https://rijugoswami427-glitch.github.io/jammy-marketer-/" />
+  <meta property="og:title" content="Brand Jam Jar &amp; Live Website Retention Audit · Jammie" />
+  <meta property="og:description" content="3 taps, zero sign-up. Get your Brand Jam Flavor or scan your live website URL to see why visitors leave and how to retain customers." />
+  <meta property="og:image" content="https://rijugoswami427-glitch.github.io/jammy-marketer-/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Brand Jam Jar and Live URL Retention Audit by Jammie" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Brand Jam Jar &amp; Live Website Retention Audit · Jammie" />
+  <meta name="twitter:description" content="Get your Brand Jam Flavor in 15s or scan any brand URL for retention fixes. Zero login required." />
+  <meta name="twitter:image" content="https://rijugoswami427-glitch.github.io/jammy-marketer-/assets/og-cover.png" />
+
   <meta name="theme-color" content="#059669" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Brand Jam Jar & Live Website Retention Audit",
+    "url": "https://rijugoswami427-glitch.github.io/jammy-marketer-/",
+    "description": "Free 15-second viral brand marketing toy and live website retention diagnostic built with Jammie. Zero sign-up required.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -31,6 +67,11 @@
         <span class="brand-sub">WEB TOY</span>
       </a>
       <div class="topbar-actions">
+        <button id="openBookmarksBtn" class="bookmarks-pill-btn" type="button" title="Saved bookmarks" aria-label="Open saved bookmarks">
+          <span>📌</span>
+          <span class="bm-label">Bookmarks</span>
+          <span id="bookmarksCount" class="bm-count">0</span>
+        </button>
         <button id="soundToggle" class="sound-btn on" type="button" title="Toggle sound" aria-label="Toggle sound">
           <i></i><i></i><i></i><i></i>
         </button>
@@ -184,6 +225,7 @@
               <button id="shareLiBtn" class="share-btn li" type="button">in LinkedIn</button>
               <button id="downloadCardBtn" class="share-btn dl" type="button">🖼️ Save Share Card</button>
               <button id="copyLinkBtn" class="share-btn copy" type="button">🔗 Copy Duel Link</button>
+              <button id="bookmarkJamBtn" class="share-btn bm full-span" type="button">📌 Bookmark This Brand Jar</button>
             </div>
           </section>
 
@@ -328,6 +370,7 @@
               <button id="cyberLiBtn" class="share-btn li" type="button">in LinkedIn</button>
               <button id="cyberDlBtn" class="share-btn dl" type="button">🖼️ Save HUD Card</button>
               <button id="cyberCopyBtn" class="share-btn copy" type="button">🔗 Copy Audit Link</button>
+              <button id="bookmarkCyberBtn" class="share-btn bm full-span" type="button">📌 Bookmark This Site Audit</button>
             </div>
           </section>
 
@@ -348,8 +391,9 @@
     </section>
 
     <footer class="site-footer">
-      <div>Built with <strong>Jammie</strong> · The Next Bet Challenge · Zero data stored</div>
+      <div>Built with <strong>Jammie</strong> · Free Public Web Toy &amp; Brand Audit · Zero data stored</div>
       <div class="footer-links">
+        <button id="footerBookmarksBtn" class="stats-pill" type="button">📌 Saved Bookmarks</button>
         <button id="openStatsBtn" class="stats-pill" type="button">📊 Live Loop Telemetry</button>
       </div>
     </footer>
@@ -357,6 +401,24 @@
 
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Bookmarks Modal -->
+  <div id="bookmarksModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bookmarksTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="bookmarksTitle">SAVED BOOKMARKS</h3>
+        <button id="closeBookmarksBtn" class="close-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="bm-browser-box">
+        <div>
+          <strong>Bookmark this site in your browser</strong>
+          <p id="bmShortcutHint">Press Ctrl+D (or Cmd+D on Mac) or share/pin to your home screen.</p>
+        </div>
+        <button id="copyPublicSiteBtn" class="stats-pill" type="button">🔗 Copy Public URL</button>
+      </div>
+      <div id="bookmarksList" class="bm-list"></div>
+    </div>
+  </div>
 
   <!-- Judge / Builder Telemetry Modal -->
   <div id="statsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="statsTitle">

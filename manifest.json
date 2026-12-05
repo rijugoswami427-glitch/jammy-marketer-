@@ -1,0 +1,17 @@
+{
+  "name": "Brand Jam Jar & Retention Audit · Jammie",
+  "short_name": "Brand Jam Jar",
+  "description": "Free 15-second viral brand toy and live website retention scanner built with Jammie. Zero sign-up required.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090A0F",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rijugoswami427-glitch.github.io/jammy-marketer-/sitemap.xml
