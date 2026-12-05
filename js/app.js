@@ -196,7 +196,7 @@ function buildJarSvg(flavor, brandName) {
         <rect x="26" y="72" width="88" height="62" rx="11" fill="#FFF4E2" stroke="#1E1412" stroke-width="3.2"/>
         <text x="70" y="96" text-anchor="middle" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="900" font-size="18" fill="#1E1412">${safeBrand}</text>
         <text x="70" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="8.2" fill="${flavor.color === '#2A1D1B' ? '#10B981' : flavor.dark}">${flavor.badge}</text>
-        <text x="70" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="7.5" fill="#1E1412">100% PURE CHAOS</text>
+        <text x="70" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="7.5" fill="#1E1412">BRAND PROFILE</text>
       </g>
     </svg>
   `;
@@ -217,7 +217,7 @@ function renderResult(result) {
   state.result = result;
   state.collab = state.rival ? computeCollabVerdict(result, state.rival) : null;
 
-  els.resBatch.textContent = `BATCH ${result.batchNumber}`;
+  els.resBatch.textContent = `PROFILE ${result.batchNumber}`;
   els.resRarity.textContent = result.flavor.rarity;
   els.resJarMount.innerHTML = buildJarSvg(result.flavor, result.brandName);
   els.resKicker.textContent = `${result.brandName} · ${result.cat.label.toUpperCase()}`;
@@ -235,7 +235,7 @@ function renderResult(result) {
 
   if (state.collab && state.rival) {
     els.collabBox.classList.remove('hidden');
-    els.collabBadge.textContent = `⚔️ ${result.brandName} × ${state.rival.brandName}`;
+    els.collabBadge.textContent = `${result.brandName} × ${state.rival.brandName}`;
     els.collabScore.textContent = `${state.collab.score}% · ${state.collab.title}`;
     els.collabPitch.textContent = state.collab.pitch;
   } else {
@@ -253,26 +253,26 @@ function renderResult(result) {
     .join('');
 
   els.resRoast.textContent = `"${result.flavor.roast}"`;
-  els.resMeta.innerHTML = `<strong>Secret ingredient:</strong> ${result.secretIngredient} · <strong>Pairs well with:</strong> ${result.flavor.pairing}`;
+  els.resMeta.innerHTML = `<strong>Primary lever:</strong> ${result.secretIngredient} · <strong>Recommended next step:</strong> ${result.flavor.pairing}`;
   els.dailyDareText.textContent = result.dailyDare;
 
-  // Update Jammie waitlist link with brand & flavor tracking
+  // Update Jammie waitlist link with brand & profile tracking
   const waitlistUrl = buildWaitlistUrl({
     brandName: result.rawBrandName,
     flavorId: result.flavor.id,
-    refCode: state.rival ? 'duel' : 'direct',
+    refCode: state.rival ? 'benchmark' : 'direct',
   });
   els.resultWaitlistBtn.href = waitlistUrl;
   els.topWaitlistBtn.href = waitlistUrl;
 
   const actualStat = result.nutrition.find((n) => n.highlight);
-  els.waitlistCopy.textContent = `Running on ${actualStat ? actualStat.pct : '12%'} Actual Strategy? Jammie is the AI teammate that drafts your daily ads, reels & storefront fixes—so you only bring the madness.`;
+  els.waitlistCopy.textContent = `With Retention Readiness at ${actualStat ? actualStat.pct : '45%'}, Jammie connects to your store and prepares daily ad angles, follow-up emails, and landing-page fixes for approval.`;
 }
 
 function startMixingFlow() {
   playJarPop();
   const inputBrand = els.brandNameInput.value.trim();
-  const effectiveBrand = inputBrand || els.brandNameInput.placeholder.replace(/^e\.g\.\s*/i, '') || 'Brew & Chaos';
+  const effectiveBrand = inputBrand || els.brandNameInput.placeholder.replace(/^e\.g\.\s*/i, '') || 'Northstar Goods';
 
   els.builderView.classList.add('hidden');
   els.heroSection.classList.add('hidden');
@@ -281,9 +281,9 @@ function startMixingFlow() {
   els.mixingView.classList.remove('hidden');
 
   const steps = [
-    'Measuring Founder Delusion %...',
-    'Auditing 2AM Canva layers...',
-    'Sealing your collectible jar...',
+    'Evaluating message clarity...',
+    'Assessing acquisition and retention gaps...',
+    'Preparing your brand summary...',
   ];
   let idx = 0;
   els.mixingStatus.textContent = steps[0];
@@ -315,14 +315,14 @@ function startMixingFlow() {
 function getWhatsAppShareText() {
   const r = state.result;
   const link = getShareUrl();
-  return `My brand (${r.brandName}) just got diagnosed as ${r.chaosScore}/100 "${r.flavor.name}" (${r.flavor.rarity}).\n\nCreative Director Roast: "${r.flavor.roast}"\n\nMix yours in 15s & check our Collab Score:\n${link}`;
+  return `${r.brandName} Brand Profile: ${r.flavor.name} (${r.chaosScore}/100 Growth Readiness).\n\nKey Diagnosis: "${r.flavor.roast}"\n\nGenerate your brand profile in 15 seconds and compare:\n${link}`;
 }
 
 function getLinkedInPostText() {
   const r = state.result;
-  const actualStat = r.nutrition.find((n) => n.highlight)?.pct || '12%';
+  const retentionStat = r.nutrition.find((n) => n.highlight)?.pct || '45%';
   const link = getShareUrl();
-  return `Tried this 15-second Brand Jam generator built with Jammie and got called out immediately:\n\n🍓 Flavor: ${r.flavor.name} (${r.flavor.rarity})\n🔥 Chaos Level: ${r.chaosScore}/100\n📊 Actual Strategy: ${actualStat}\n\n"${r.flavor.roast}"\n\nWhat flavor is your brand? Mix yours & compare jars: ${link}`;
+  return `Ran a quick 15-second Brand Profile diagnostic for ${r.brandName} (built with Jammie):\n\n• Profile: ${r.flavor.name}\n• Growth Readiness: ${r.chaosScore}/100\n• Retention Readiness: ${retentionStat}\n\nKey finding: "${r.flavor.roast}"\n\nRun a check on your brand here: ${link}`;
 }
 
 async function handleDownloadCard() {
@@ -523,19 +523,19 @@ function setMode(nextMode) {
     els.duelBanner.classList.add('hidden');
     els.heroSection.classList.remove('hidden');
     els.cyberBuilderView.classList.remove('hidden');
-    els.editionTag.textContent = '⚡ CYBER-AUDIT · SHANNON + WEIBULL + CHURN MATH';
-    els.heroTitle.innerHTML = 'WHY CUSTOMERS <span class="accent">SCROLL PAST</span> YOUR BRAND.';
+    els.editionTag.textContent = 'LIVE WEBSITE SCAN · NO SIGN-UP REQUIRED';
+    els.heroTitle.innerHTML = 'DIAGNOSE WHY VISITORS <span class="accent">LEAVE YOUR SITE.</span>';
     els.heroSub.textContent =
-      'Mathematical attention decay & retention diagnostics—plus the exact patch protocols Jammie automates.';
+      'Enter your website URL to audit opening clarity, trust signals, and 90-day customer retention—with practical fixes.';
   } else {
     els.cyberBuilderView.classList.add('hidden');
     els.heroSection.classList.remove('hidden');
     els.builderView.classList.remove('hidden');
     if (state.rival) els.duelBanner.classList.remove('hidden');
-    els.editionTag.textContent = '🍓 DEC 2026 · ZERO SIGN-UP · 15 SEC';
-    els.heroTitle.innerHTML = 'WHAT FLAVOR IS YOUR <span class="accent">BRAND\'S CHAOS?</span>';
+    els.editionTag.textContent = 'NO SIGN-UP · 15-SECOND DIAGNOSTIC';
+    els.heroTitle.innerHTML = 'DIAGNOSE YOUR <span class="accent">BRAND PROFILE.</span>';
     els.heroSub.textContent =
-      '3 taps, zero sign-up. Get your brand\'s collectible Jam Jar, Marketing Nutrition Facts & Creative Director roast.';
+      'Three quick inputs, zero sign-up. Get your Brand Profile Jar, Marketing Breakdown, and primary growth recommendation.';
   }
 }
 
@@ -584,7 +584,7 @@ function buildSvgLineChart(svgEl, seriesList, xLabels, opts = {}) {
   if (opts.highlightIdx !== undefined) {
     const [hx] = toXY(opts.highlightIdx, 0, xLabels.length);
     grid += `<line x1="${hx}" y1="${padT}" x2="${hx}" y2="${padT + plotH}" stroke="rgba(245,158,11,0.5)" stroke-dasharray="3 3"/>`;
-    grid += `<text x="${hx}" y="${padT + 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FBBF24">1.7s SCROLL WALL</text>`;
+    grid += `<text x="${hx}" y="${padT + 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FBBF24">1.7s DECISION POINT</text>`;
   }
 
   let paths = '';
@@ -663,21 +663,21 @@ function renderCyberAudit(audit) {
   const kpis = [
     {
       cls: 'cyan',
-      lbl: 'SCROLL-STOP P(stop)',
+      lbl: 'OPENING ATTENTION',
       val: `${audit.math.scrollStopPct}%`,
-      sub: `1.7s survival: ${audit.math.t17SurvivalPct}%`,
+      sub: `Stay past 1.7s: ${audit.math.t17SurvivalPct}%`,
     },
     {
       cls: 'lime',
-      lbl: '30D RETENTION R(30)',
+      lbl: '30-DAY RETENTION',
       val: `${audit.math.r30}%`,
-      sub: `Jammie patch: ${audit.math.patchedR30}% (+${audit.math.r30Lift}%)`,
+      sub: `With Jammie: ${audit.math.patchedR30}% (+${audit.math.r30Lift}%)`,
     },
     {
       cls: 'crimson',
-      lbl: 'VIRAL K-FACTOR',
-      val: `${audit.math.kCurrent}`,
-      sub: `5-cycle reach: ${audit.math.reachCurrent}x → ${audit.math.reachTarget}x`,
+      lbl: 'REFERRAL MULTIPLIER',
+      val: `${audit.math.kCurrent}x`,
+      sub: `Organic reach: ${audit.math.reachCurrent}x → ${audit.math.reachTarget}x`,
     },
   ];
   els.cyberKpiGrid.innerHTML = kpis
@@ -702,7 +702,7 @@ function renderCyberAudit(audit) {
     els.retentionChartSvg,
     [
       { label: 'CURRENT RETENTION', data: audit.retentionCurve, color: '#94A3B8', showValues: false },
-      { label: 'WITH JAMMIE PATCH', data: audit.patchedCurve, color: '#10B981', showValues: true },
+      { label: 'WITH JAMMIE', data: audit.patchedCurve, color: '#10B981', showValues: true },
     ],
     audit.retentionCurve.map((d) => d.label),
     { height: 185 }
@@ -917,7 +917,7 @@ function initCyberAudit(params) {
     const a = state.cyber.audit;
     if (!a) return;
     trackEvent('share_whatsapp', { mode: 'cyber', grade: a.grade });
-    const text = `Ran a mathematical Cyber-Audit on ${a.brandName}:\n⚡ Scroll-Stop: ${a.math.scrollStopPct}% (1.7s survival ${a.math.t17SurvivalPct}%)\n📈 30D Retention: ${a.math.r30}% → ${a.math.patchedR30}% with Jammie\n\nAudit your brand free in 15s:\n${getCyberShareUrl()}`;
+    const text = `Website & Retention Audit for ${a.brandName}:\n• Opening Attention: ${a.math.scrollStopPct}% (${a.math.t17SurvivalPct}% stay past 1.7s)\n• 30-Day Retention: ${a.math.r30}% (estimated ${a.math.patchedR30}% with Jammie)\n\nRun an audit on your website:\n${getCyberShareUrl()}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   });
 
@@ -925,10 +925,10 @@ function initCyberAudit(params) {
     const a = state.cyber.audit;
     if (!a) return;
     trackEvent('share_linkedin', { mode: 'cyber', grade: a.grade });
-    const caption = `Tested this mathematical Brand Retention & Scroll-Decay Audit (built with Jammie):\n\nBrand: ${a.brandName}\n• Scroll-Stop Probability: ${a.math.scrollStopPct}%\n• 1.7s Attention Survival: ${a.math.t17SurvivalPct}%\n• 30-Day Retention: ${a.math.r30}% (Patched: ${a.math.patchedR30}%)\n• Top Scroll-Past Leak: ${a.scrollPastReasons[0].title}\n\nTest your brand's hook & retention curve: ${getCyberShareUrl()}`;
+    const caption = `Website & Retention Audit for ${a.brandName} (built with Jammie):\n\n• Opening Attention: ${a.math.scrollStopPct}%\n• Stay past 1.7s: ${a.math.t17SurvivalPct}%\n• 30-Day Retention: ${a.math.r30}% (projected ${a.math.patchedR30}% with follow-ups)\n• Primary Gap: ${a.scrollPastReasons[0].title}\n\nEvaluate your site here: ${getCyberShareUrl()}`;
     try {
       await navigator.clipboard.writeText(caption);
-      showToast('LinkedIn audit post copied!');
+      showToast('LinkedIn summary copied.');
     } catch {
       showToast('Opening LinkedIn share...');
     }
@@ -940,7 +940,7 @@ function initCyberAudit(params) {
     const url = getCyberShareUrl();
     try {
       await navigator.clipboard.writeText(url);
-      showToast('Cyber-Audit link copied!');
+      showToast('Audit link copied.');
     } catch {
       prompt('Copy link:', url);
     }
@@ -949,10 +949,10 @@ function initCyberAudit(params) {
   els.cyberDlBtn.addEventListener('click', async () => {
     const a = state.cyber.audit;
     if (!a) return;
-    showToast('Rendering Dark Cyberpunk HUD card...');
+    showToast('Generating summary card PNG...');
     const blob = await renderCyberCardBlob(a);
     if (!blob) return;
-    const fileName = `${a.brandName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-cyber-audit.png`;
+    const fileName = `${a.brandName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-website-audit.png`;
     const file = new File([blob], fileName, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
@@ -1169,33 +1169,33 @@ function initBookmarks() {
    SIGNAL-ONLY INTERACTIVE HUB (HOOK LAB, A/B GAME, JAMMIE MATRIX)
    ========================================================= */
 const HOOK_TESTER_SAMPLES = [
-  { label: 'Generic Skincare', text: 'Premium quality skincare solutions designed to elevate your routine' },
-  { label: 'Specific Proof', text: 'Why 73% of sunscreens pill under makeup (and our 1-step fix)' },
-  { label: 'Founder Story', text: 'We threw away ₹40,000 of packaging before shipping 1 box. Here is why:' },
-  { label: 'Flash Discount Trap', text: '20% OFF EVERYTHING — BEST DEAL OF THE SEASON!!' },
+  { label: 'Generic Claim', text: 'Quality skincare solutions designed to elevate your daily routine' },
+  { label: 'Specific Proof', text: 'Why 73% of sunscreens pill under makeup and our 1-step fix' },
+  { label: 'Concrete Story', text: 'Why we redesigned our shipping box after 200 customer interviews' },
+  { label: 'Discount Promo', text: '20% OFF EVERYTHING — LIMITED TIME FLASH SALE' },
 ];
 
 const AB_ROUNDS = [
   {
-    round: 'ROUND 01 · D2C SKINCARE',
+    round: 'COMPARISON 01 · PRODUCT POSITIONING',
     a: 'Luxury sustainable skincare crafted for modern lifestyles',
     b: 'Why 73% of barrier creams pill under sunscreen (fixed in 14 days)',
     winner: 'b',
-    why: 'Option B names a specific pain + 73% proof + 14-day timeframe. Option A uses 4 generic adjectives people skip in 0.8s.',
+    why: 'Option B states a concrete problem, supporting figure (73%), and timeframe (14 days). Option A relies on broad adjectives.',
   },
   {
-    round: 'ROUND 02 · OFFER FRAMING',
+    round: 'COMPARISON 02 · OFFER STRUCTURE',
     a: '20% OFF FLASH SALE — SHOP NOW BEFORE IT ENDS',
-    b: 'Try the 14-day starter kit. Not calmer? Keep it free.',
+    b: 'Try the 14-day starter kit. Full refund if your skin is not calmer.',
     winner: 'b',
-    why: 'Risk-reversal converts first-time buyers without training your audience to wait for discount codes.',
+    why: 'A clear guarantee reduces buyer hesitation without conditioning customers to wait for discount codes.',
   },
   {
-    round: 'ROUND 03 · FOUNDER REEL OPENER',
-    a: 'Hey guys! Quick update on our brand new launch today!',
-    b: 'We burned ₹40,000 on packaging nobody opened. Here is the fix:',
+    round: 'COMPARISON 03 · VIDEO OPENER',
+    a: 'Quick update from our founder on our new product launch today',
+    b: 'Three packaging mistakes that cost us 18% of repeat orders last quarter',
     winner: 'b',
-    why: '94% of cold viewers swipe away on "Hey guys, quick update." A concrete mistake + money at stake forces curiosity.',
+    why: 'Leading with a specific operational takeaway gives viewers an immediate reason to keep watching.',
   },
 ];
 
@@ -1203,66 +1203,66 @@ const JAMMIE_CAPABILITIES = [
   {
     num: '01',
     name: 'Ads',
-    kicker: 'FRESH CREATIVES BEFORE FATIGUE HITS',
-    desc: 'Reads your winning & tired ads, then drafts fresh angles every morning so CPA never spikes silently.',
-    exampleTitle: 'MORNING DRAFT · META AD HOOK',
-    example: '"Stop paying ₹800 for a cleanser that strips your barrier in 3 washes—switch to the 2-ingredient oat milk gel."',
+    kicker: 'FRESH CREATIVES BEFORE PERFORMANCE DROPS',
+    desc: 'Reviews your active and fatigued ads, then drafts new angles each morning before click costs rise.',
+    exampleTitle: 'EXAMPLE DRAFT · PAID SOCIAL HEADLINE',
+    example: '"Switch from harsh foaming cleansers to a 2-ingredient oat gel formulated for sensitive barriers."',
   },
   {
     num: '02',
     name: 'Social',
-    kicker: 'REELS, STORIES & POSTS SCRIPTED',
-    desc: 'Turns raw product moments and buyer questions into ready-to-shoot 30s scripts and shot lists.',
-    exampleTitle: 'MORNING DRAFT · 15S REEL OPENER',
-    example: '"Shot 1 (0:00–0:02): Pour jam on burnt toast. VO: Your homepage looks great—why are 81% of visitors bouncing?"',
+    kicker: 'SCRIPTS & POSTS PREPARED DAILY',
+    desc: 'Turns product benefits and buyer questions into concise video scripts and post outlines.',
+    exampleTitle: 'EXAMPLE DRAFT · 15S PRODUCT VIDEO',
+    example: '"Opening line: Why most landing pages lose half their visitors in the first 3 seconds—and how to fix it."',
   },
   {
     num: '03',
     name: 'Storefront',
-    kicker: 'FIXES THAT SELL WHAT THE AD PROMISED',
-    desc: 'Spots mismatches between your ad hook and landing page, then proposes bundle & hero fixes.',
-    exampleTitle: 'STOREFRONT PATCH · HERO CTA',
-    example: 'Replace "Explore Collection" with "Build Your 3-Step Starter Bundle (Save 15% + Free Shipping)" above the fold.',
+    kicker: 'ALIGN LANDING PAGES WITH AD PROMISES',
+    desc: 'Identifies mismatches between ad hooks and landing pages, then suggests bundle and hero updates.',
+    exampleTitle: 'EXAMPLE RECOMMENDATION · HERO CTA',
+    example: 'Replace "Explore Collection" with "Build Your 3-Step Starter Kit (30-Day Return Guarantee)".',
   },
   {
     num: '04',
     name: 'Emails',
-    kicker: 'WELCOME, CART & DAY-14 WIN-BACK',
-    desc: 'Stops post-purchase silence by drafting habit-building Day-3 guides and Day-14 replenishment flows.',
-    exampleTitle: 'KLAVIYO FLOW · DAY-3 CHECK-IN',
-    example: '"Subject: 2 mistakes most first-time buyers make on Day 3 (and how to get 2x results from your kit)."',
+    kicker: 'ONBOARDING, CART & RETENTION FLOWS',
+    desc: 'Reduces one-time buyer drop-off with structured Day-3 usage guides and Day-14 replenishment prompts.',
+    exampleTitle: 'EXAMPLE FLOW · DAY-3 ONBOARDING',
+    example: '"Subject: How to get the best results from your kit in the first 7 days."',
   },
   {
     num: '05',
     name: 'Customers',
-    kicker: 'MINES YOUR REVIEWS FOR REAL HOOKS',
-    desc: 'Reads Judge.me reviews & surveys to pull exact buyer phrasing into headlines and ads.',
-    exampleTitle: 'REVIEW INSIGHT · 48 MENTIONS',
-    example: 'Customers don\'t buy for "clean ingredients"—they buy because "my skin stopped flaking in 4 days." Lead with that.',
+    kicker: 'EXTRACT REAL LANGUAGE FROM REVIEWS',
+    desc: 'Analyzes verified customer reviews and surveys to surface exact buyer phrasing for your headlines.',
+    exampleTitle: 'REVIEW PATTERN · 48 MENTIONS',
+    example: 'Buyers consistently highlight "stopped dryness within 4 days"—use that exact outcome in your main heading.',
   },
   {
     num: '06',
     name: 'Creators',
-    kicker: 'BRIEFS & SHOT LISTS READY TO SEND',
-    desc: 'Packages clear 1-page creator briefs and gifting lists without 40 Slack back-and-forths.',
-    exampleTitle: 'CREATOR BRIEF · UGC HOOKS',
-    example: '3 exact opening lines + unboxing checklist ready to forward to 10 micro-creators today.',
+    kicker: 'CLEAR BRIEFS & SHOT LISTS',
+    desc: 'Generates structured 1-page creator briefs and deliverables ready to send to partner creators.',
+    exampleTitle: 'CREATOR BRIEF · DELIVERABLES',
+    example: 'Three tested opening hooks, product demonstration checklist, and clear usage rights summary.',
   },
   {
     num: '07',
     name: 'AI Answers',
-    kicker: 'SHOW UP WHEN BUYERS ASK CLAUDE OR CHATGPT',
-    desc: 'Audits what AI assistants say about your brand and suggests the comparison pages that win citations.',
-    exampleTitle: 'AI SEARCH GAP · DISCOVERED',
-    example: 'Add a clear FAQ + ingredients comparison table so AI tools recommend your brand for "sensitive skin starter kit."',
+    kicker: 'IMPROVE VISIBILITY IN AI RECOMMENDATIONS',
+    desc: 'Evaluates how AI assistants describe your brand and recommends structured comparison pages.',
+    exampleTitle: 'DISCOVERABILITY FIX',
+    example: 'Publish a clear ingredient comparison table and FAQ so AI tools cite your brand accurately.',
   },
   {
     num: '08',
     name: "Let's Jam",
-    kicker: 'HUMAN STRATEGISTS WHEN IT IS BIGGER',
-    desc: 'Need a full campaign overhaul? Hand off Jammie drafts to real brand humans—nothing ships without your yes.',
-    exampleTitle: 'HUMAN-IN-THE-LOOP WORKFLOW',
-    example: 'Approve drafts in 1 tap on Slack or Claude, edit inline, or tap "Let\'s Jam" for full creative execution.',
+    kicker: 'HUMAN STRATEGIST SUPPORT',
+    desc: 'Escalate larger campaigns from AI drafts to experienced brand strategists—nothing publishes without approval.',
+    exampleTitle: 'APPROVAL WORKFLOW',
+    example: 'Review morning drafts in Slack or Claude, edit inline, or hand off execution with one click.',
   },
 ];
 
@@ -1278,7 +1278,7 @@ function initHookTester() {
 
   const evaluate = () => {
     const text = input.value.trim();
-    const audit = runCyberBrandAudit({ hookText: text || 'Premium quality brand solutions' });
+    const audit = runCyberBrandAudit({ hookText: text || 'Quality brand solutions' });
     const stop = audit.math.scrollStopPct;
     const surv = audit.math.t17SurvivalPct;
     const filler = audit.math.fillerPct;
@@ -1287,13 +1287,13 @@ function initHookTester() {
     scoreEl.className = `hs-val ${stop >= 68 ? 'good' : 'warn'}`;
     survEl.textContent = `${surv}%`;
     survEl.className = 'hs-val sky';
-    fluffEl.textContent = `${filler}% fluff`;
+    fluffEl.textContent = `${filler}% vague`;
     fluffEl.className = `hs-val ${filler <= 12 ? 'good' : 'warn'}`;
-    badgeEl.textContent = stop >= 70 ? 'STRONG HOOK' : stop >= 52 ? 'NEEDS PUNCH' : 'EASY SCROLL-PAST';
+    badgeEl.textContent = stop >= 70 ? 'CLEAR & SPECIFIC' : stop >= 52 ? 'MODERATE CLARITY' : 'LOW CLARITY';
 
     const reason = audit.scrollPastReasons[0];
     const fix = audit.retentionFixes[0];
-    verdictEl.innerHTML = `<strong>Diagnosis:</strong> ${escapeHtml(reason.title)} — ${escapeHtml(reason.detail)}<br/><strong>Quick Upgrade:</strong> ${escapeHtml(fix.rewrite)}`;
+    verdictEl.innerHTML = `<strong>Finding:</strong> ${escapeHtml(reason.title)} — ${escapeHtml(reason.detail)}<br/><strong>Recommendation:</strong> ${escapeHtml(fix.rewrite)}`;
   };
 
   presets.innerHTML = '';
@@ -1336,7 +1336,7 @@ function initAbGame() {
       const card = document.createElement('div');
       card.className = 'ab-round';
       const chosen = picks[idx];
-      card.innerHTML = `<div class="ab-round-lbl"><span>${r.round}</span><span>${chosen ? (chosen === r.winner ? '✓ CORRECT' : '✕ FOOLED BY FLUFF') : 'TAP WINNER'}</span></div>`;
+      card.innerHTML = `<div class="ab-round-lbl"><span>${r.round}</span><span>${chosen ? (chosen === r.winner ? '✓ STRONGER HEADLINE' : '✕ WEAKER HEADLINE') : 'SELECT STRONGER OPTION'}</span></div>`;
 
       const pair = document.createElement('div');
       pair.className = 'ab-pair';
@@ -1378,8 +1378,8 @@ function initAbGame() {
       finalBar.classList.remove('hidden');
       finalText.textContent =
         score === 3
-          ? '🔥 3/3 — You spot scroll-stoppers instantly.'
-          : `${score}/3 — Generic buzzwords still sneak past. Let Jammie filter them.`;
+          ? '3/3 — Strong instinct for specific, outcome-driven copy.'
+          : `${score}/3 — Watch for vague claims that lower visitor attention.`;
     } else {
       finalBar.classList.add('hidden');
     }

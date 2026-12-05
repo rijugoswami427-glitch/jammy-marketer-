@@ -1,229 +1,223 @@
 /**
- * Procedural Brand Jam Engine:
- * Maps 3 quick founder/marketer taps + optional brand name into a bespoke
- * collectible Jam Flavor, Nutrition Facts label, Creative Director roast,
- * rarity tier, and friend-vs-friend Collab Verdict.
+ * Brand Profile & Marketing Breakdown Engine
+ * Maps real business inputs into a focused Brand Profile, Marketing Breakdown,
+ * key bottleneck diagnosis, and actionable next steps.
  */
 
 export const CATEGORIES = [
-  { id: 'd2c', label: 'D2C & Physical', emoji: '📦', vibe: 'unboxing & ROAS' },
-  { id: 'saas', label: 'SaaS / AI Tool', emoji: '⚡', vibe: 'waitlists & changelogs' },
-  { id: 'creator', label: 'Creator / Merch', emoji: '🎬', vibe: 'hooks & drops' },
-  { id: 'food', label: 'Food & Cafe', emoji: '🥐', vibe: 'packaging & cravings' },
-  { id: 'agency', label: 'Agency / Studio', emoji: '🎨', vibe: 'decks & retainers' },
-  { id: 'stealth', label: 'Stealth / Vibes', emoji: '👻', vibe: 'logo first, product later' },
+  { id: 'd2c', label: 'D2C & E-commerce', emoji: '📦', vibe: 'product & repeat orders' },
+  { id: 'saas', label: 'SaaS / Software', emoji: '⚡', vibe: 'trials & retention' },
+  { id: 'creator', label: 'Creator & Media', emoji: '🎬', vibe: 'audience & conversion' },
+  { id: 'food', label: 'Food & Hospitality', emoji: '🥐', vibe: 'local & repeat visits' },
+  { id: 'agency', label: 'Agency & Services', emoji: '💼', vibe: 'leads & retainers' },
+  { id: 'early', label: 'Early-Stage Launch', emoji: '🚀', vibe: 'positioning & validation' },
 ];
 
 export const CRIMES = [
-  { id: 'boost', label: 'Boosting posts at ₹500', chaos: 18, metric: 'ROAS Anxiety', boost: 26 },
-  { id: 'hero', label: 'Rewriting hero copy again', chaos: 14, metric: 'Overthinking', boost: 22 },
-  { id: 'spy', label: 'Stalking Meta Ad Library', chaos: 16, metric: 'Rival Envy', boost: 24 },
-  { id: 'hooks', label: 'Asking AI for "viral hooks"', chaos: 21, metric: 'Hook Recycling', boost: 28 },
-  { id: 'meme', label: 'Posting a meme & praying', chaos: 24, metric: 'Feed Roulette', boost: 30 },
-  { id: 'canva', label: 'Canva at 1.5x zoom at 2AM', chaos: 19, metric: 'Midnight Canva', boost: 25 },
+  { id: 'ctr', label: 'Low ad click-through rate', chaos: 18, metric: 'Hook Strength', boost: 22 },
+  { id: 'bounce', label: 'High homepage bounce rate', chaos: 22, metric: 'Page Clarity', boost: 18 },
+  { id: 'retention', label: 'Low repeat-purchase rate', chaos: 20, metric: 'Retention Loop', boost: 16 },
+  { id: 'cadence', label: 'Inconsistent weekly publishing', chaos: 15, metric: 'Consistency', boost: 20 },
+  { id: 'discounts', label: 'Heavy reliance on discounts', chaos: 24, metric: 'Margin Health', boost: 14 },
+  { id: 'unclear', label: 'Unclear value proposition', chaos: 21, metric: 'Message Focus', boost: 17 },
 ];
 
 export const FUELS = [
-  { id: 'delulu', label: 'Founder-led delusion', chaos: 26, flavorBias: 0 },
-  { id: 'packaging', label: 'Aesthetic packaging', chaos: 15, flavorBias: 2 },
-  { id: 'discount', label: '20% OFF codes', chaos: 20, flavorBias: 4 },
-  { id: 'intern', label: 'One overworked intern', chaos: 23, flavorBias: 6 },
-  { id: 'wom', label: 'Pure word of mouth', chaos: 12, flavorBias: 8 },
-  { id: 'caffeine', label: 'Espresso & denial', chaos: 22, flavorBias: 10 },
+  { id: 'founder', label: 'Founder-led content', chaos: 14, flavorBias: 0 },
+  { id: 'paid', label: 'Paid social ads', chaos: 22, flavorBias: 2 },
+  { id: 'email', label: 'Email & retention flows', chaos: 10, flavorBias: 4 },
+  { id: 'wom', label: 'Word-of-mouth referrals', chaos: 12, flavorBias: 6 },
+  { id: 'community', label: 'Community & product drops', chaos: 15, flavorBias: 8 },
+  { id: 'product', label: 'Product & packaging quality', chaos: 16, flavorBias: 10 },
 ];
 
 export const SAMPLE_BRANDS = [
-  'Brew & Chaos',
-  'PixelPantry',
-  'ZeroROAS Club',
-  'Mochi Labs',
-  'Velvet Drop',
-  'Toast & Co.',
-  'ShipFast Studio',
-  'Sunday Matcha',
+  'Northstar Goods',
+  'Kanso Skincare',
+  'MetricFlow',
+  'Harvest Roasters',
+  'Fieldnote Studio',
+  'Clearpath Labs',
+  'Loom & Linen',
+  'Signal Coffee',
 ];
 
 export const FLAVORS = [
   {
-    id: 'midnight-delulu-raspberry',
-    name: 'MIDNIGHT DELULU RASPBERRY',
-    tagline: 'Zero media plan. Maximum main-character energy.',
-    color: '#D7192F',
-    dark: '#8E0E20',
+    id: 'conversion-first-berry',
+    name: 'CONVERSION-FIRST BERRY',
+    tagline: 'Strong product appeal held back by unclear landing copy.',
+    color: '#059669',
+    dark: '#065F46',
     lid: '#F5A54A',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 3.8% UNHINGED',
-    badge: 'LIMITED BATCH',
-    roast: 'You have 47 saved reels labeled "inspo" and zero scheduled posts for Monday.',
-    pairing: 'One cold brew and a creative director who tells you "no".',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 12% PROFILE',
+    badge: 'GROWTH READY',
+    roast: 'Visitors understand your category, but your opening headline does not state the specific outcome fast enough.',
+    pairing: 'Pair a clear 8-word value proposition with customer proof directly above the fold.',
   },
   {
-    id: 'bootstrap-chilli-fig',
-    name: 'BOOTSTRAP CHILLI FIG',
-    tagline: 'Built on ₹0 ad spend and pure stubbornness.',
+    id: 'retention-reserve-fig',
+    name: 'RETENTION RESERVE FIG',
+    tagline: 'Healthy first orders, untapped repeat-customer revenue.',
     color: '#5A2A70',
     dark: '#2E1240',
-    lid: '#FFB3C4',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 6.4% SCRAPPY',
-    badge: 'FOUNDER RESERVE',
-    roast: 'Your CAC is technically free because you DM every customer personally at midnight.',
-    pairing: 'Three sticky notes and a suspiciously honest WhatsApp group.',
+    lid: '#CBD5E1',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 8% PROFILE',
+    badge: 'REPEAT FOCUS',
+    roast: 'You acquire new buyers well, but post-purchase silence causes too many customers to buy only once.',
+    pairing: 'Add automated Day-3 usage guidance and Day-14 replenishment reminders.',
   },
   {
-    id: 'canva-2am-apricot',
-    name: 'CANVA-AT-2AM APRICOT',
-    tagline: 'Kerning adjusted 14 times. Still forgot the CTA.',
-    color: '#F28C1B',
-    dark: '#9A5200',
-    lid: '#1E1412',
-    inkOnColor: '#1E1412',
-    rarity: 'TOP 14.2% RELATABLE',
-    badge: 'NIGHT SHIFT',
-    roast: 'Your brand guidelines are literally a screenshot from a moodboard you made in 2024.',
-    pairing: 'Auto-layout therapy and an AI teammate that drafts before midnight.',
+    id: 'organic-growth-citrus',
+    name: 'ORGANIC GROWTH CITRUS',
+    tagline: 'High customer trust, limited daily distribution.',
+    color: '#D97706',
+    dark: '#92400E',
+    lid: '#1E293B',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 15% PROFILE',
+    badge: 'TRUST LED',
+    roast: 'Buyers who try your product love it, yet too few new prospects see your brand consistently each week.',
+    pairing: 'Turn existing customer reviews into structured weekly ad hooks and short videos.',
   },
   {
-    id: 'zero-roas-yuzu',
-    name: 'ZERO-ROAS YUZU MARMALADE',
-    tagline: 'Sharp aesthetic. Unclear checkout funnel.',
-    color: '#C98A3D',
-    dark: '#7A4F1C',
-    lid: '#FFF4E2',
-    inkOnColor: '#1E1412',
-    rarity: 'TOP 2.1% ULTRA RARE',
-    badge: 'BOLD CHOICE',
-    roast: 'People compliment your packaging every day—right before abandoning their cart at shipping.',
-    pairing: 'Fixing your landing page before boosting another reel.',
+    id: 'high-clarity-yuzu',
+    name: 'HIGH-CLARITY YUZU',
+    tagline: 'Balanced acquisition with room to sharpen ad creative.',
+    color: '#0284C7',
+    dark: '#075985',
+    lid: '#F8FAFC',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 6% PROFILE',
+    badge: 'CREATIVE EDGE',
+    roast: 'Ad performance drops when the same creative angle runs too long without fresh hooks.',
+    pairing: 'Rotate 2–3 new customer-problem angles every week before click costs rise.',
   },
   {
-    id: 'intern-powered-strawberry',
-    name: 'INTERN-POWERED STRAWBERRY',
-    tagline: 'One hero running 6 channels and a Ring Light.',
-    color: '#E1324B',
-    dark: '#8E0E20',
-    lid: '#1F7A3A',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 4.9% LEGENDARY',
-    badge: 'HANDLE WITH CARE',
-    roast: 'Your entire Q4 content calendar lives inside someone else’s Notes app.',
-    pairing: 'A raise for the intern and automated daily ad drafts.',
+    id: 'founder-voice-roast',
+    name: 'FOUNDER-VOICE ROAST',
+    tagline: 'Authentic founder story that needs repeatable systems.',
+    color: '#1E293B',
+    dark: '#0F172A',
+    lid: '#10B981',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 9% PROFILE',
+    badge: 'AUTHORITY',
+    roast: 'Growth depends heavily on manual founder posts, creating bottlenecks during busy weeks.',
+    pairing: 'Use daily pre-drafted scripts and ad briefs so publishing stays consistent.',
   },
   {
-    id: 'stealth-guava-glaze',
-    name: 'STEALTH-MODE GUAVA GLAZE',
-    tagline: 'Logo done. Merch printed. Product pending.',
-    color: '#FFB3C4',
-    dark: '#B8667F',
-    lid: '#D7192F',
-    inkOnColor: '#1E1412',
-    rarity: 'TOP 2.7% MYTHIC',
-    badge: 'COMING SOON™',
-    roast: 'You changed your brand name twice this month and already bought three domains.',
-    pairing: 'Shipping v1 before ordering another batch of holographic stickers.',
+    id: 'direct-response-cherry',
+    name: 'DIRECT-RESPONSE CHERRY',
+    tagline: 'Fast campaign execution, sensitive to discount fatigue.',
+    color: '#B45309',
+    dark: '#78350F',
+    lid: '#E2E8F0',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 11% PROFILE',
+    badge: 'MARGIN WATCH',
+    roast: 'Frequent promotional codes lift short-term orders but train shoppers to wait for sales.',
+    pairing: 'Shift from flat percentage discounts to curated starter bundles and guarantees.',
   },
   {
-    id: 'algo-broke-blueberry',
-    name: 'ALGO-BROKE BLUEBERRY',
-    tagline: 'Blames shadowbans for a 3-second hook.',
-    color: '#1D5FB0',
-    dark: '#0E3566',
-    lid: '#F5A54A',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 7.5% ICONIC',
-    badge: 'FEED SURVIVOR',
-    roast: 'Your reel starts with "Hey guys, quick update"—and 94% of humanity swiped away at 0:01.',
-    pairing: 'A sharper first 2 seconds and a hook your rival wishes they wrote.',
+    id: 'repeat-habit-matcha',
+    name: 'REPEAT-HABIT MATCHA',
+    tagline: 'Strong product stickiness with scalable referral potential.',
+    color: '#047857',
+    dark: '#064E3B',
+    lid: '#F8FAFC',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 5% PROFILE',
+    badge: 'HIGH LTV',
+    roast: 'Satisfied customers rarely have a structured, zero-friction prompt to refer peers.',
+    pairing: 'Introduce a simple post-delivery share prompt or buyer comparison tool.',
   },
   {
-    id: 'matcha-margin-lime',
-    name: 'MATCHA-MARGIN PISTACHIO',
-    tagline: 'Organic growth, suspiciously expensive fonts.',
-    color: '#1F7A3A',
-    dark: '#0E4420',
-    lid: '#FFF4E2',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 5.3% CULT FAVORITE',
-    badge: 'SMALL BATCH',
-    roast: 'Your customers love the vibe so much they repost your tote bag more than your actual product.',
-    pairing: 'Turning customer screenshots into high-converting ads automatically.',
+    id: 'product-led-apricot',
+    name: 'PRODUCT-LED APRICOT',
+    tagline: 'Great product experience, under-communicated proof.',
+    color: '#EA580C',
+    dark: '#9A3412',
+    lid: '#0F172A',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 10% PROFILE',
+    badge: 'PROOF GAP',
+    roast: 'Your site relies on broad product descriptions rather than measurable customer outcomes.',
+    pairing: 'Place verified ratings, concrete numbers, and return guarantees near the main button.',
   },
   {
-    id: 'discount-code-cherry',
-    name: '20%-OFF SOUR CHERRY',
-    tagline: 'Every Tuesday is "Final Hours" again.',
-    color: '#B3122A',
-    dark: '#5C0714',
-    lid: '#F28C1B',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 8.6% ADDICTIVE',
-    badge: 'FLASH SALE',
-    roast: 'Nobody has paid full price for your product since Q1, and your email list knows it.',
-    pairing: 'Story-driven launches that sell out without a coupon.',
+    id: 'community-spice-plum',
+    name: 'COMMUNITY SPICE PLUM',
+    tagline: 'Engaged niche following ready for structured launches.',
+    color: '#4338CA',
+    dark: '#312E81',
+    lid: '#F59E0B',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 7% PROFILE',
+    badge: 'COMMUNITY LED',
+    roast: 'Audience engagement is strong on social channels, but storefront pages convert below potential.',
+    pairing: 'Align landing-page headlines and offers directly with each campaign hook.',
   },
   {
-    id: 'espresso-denial-plum',
-    name: 'ESPRESSO & DENIAL PLUM',
-    tagline: 'High output, mild panic, immaculate grid.',
-    color: '#2A1D1B',
-    dark: '#0F0908',
-    lid: '#D7192F',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 3.1% COLLECTOR',
-    badge: 'PURE CONCENTRATE',
-    roast: 'You call it "brand storytelling" when you rewrite the caption four times after posting.',
-    pairing: 'Handing off the boring bits so you only bring the madness.',
+    id: 'performance-blackberry',
+    name: 'PERFORMANCE BLACKBERRY',
+    tagline: 'Data-minded operation seeking faster creative testing.',
+    color: '#334155',
+    dark: '#1E293B',
+    lid: '#34D399',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 9% PROFILE',
+    badge: 'SCALE READY',
+    roast: 'Testing new ad concepts takes too long, slowing down creative iteration.',
+    pairing: 'Automate first-draft ad angles and email variations for quick team approval.',
   },
   {
-    id: 'founder-ego-blackberry',
-    name: 'FOUNDER-EGO BLACKBERRY',
-    tagline: 'Every product feature is a LinkedIn essay.',
-    color: '#3B234A',
-    dark: '#1A0C24',
-    lid: '#C98A3D',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 4.2% VIRAL',
-    badge: 'THOUGHT LEADER',
-    roast: 'Your post begins with "Unpopular opinion:" followed by the most popular opinion on LinkedIn.',
-    pairing: 'Less "I’m humbled to announce", more things people actually screenshot.',
+    id: 'brand-story-cranberry',
+    name: 'BRAND-STORY CRANBERRY',
+    tagline: 'Clear brand identity needing sharper call-to-action clarity.',
+    color: '#0F766E',
+    dark: '#115E59',
+    lid: '#E2E8F0',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 14% PROFILE',
+    badge: 'POSITIONING',
+    roast: 'Aesthetic presentation is strong, while next-step buttons feel passive or generic.',
+    pairing: 'Update primary buttons to clearly state what the customer gets next.',
   },
   {
-    id: 'vibe-check-cranberry',
-    name: 'VIBE-CHECK CRANBERRY',
-    tagline: 'Shipped fast. Figuring out positioning later.',
-    color: '#C8254A',
-    dark: '#751028',
-    lid: '#5A2A70',
-    inkOnColor: '#FFF4E2',
-    rarity: 'TOP 6.0% FRESH',
-    badge: 'HOT OFF PRESS',
-    roast: 'Your homepage looks like a million bucks; your checkout button says "Submit Form".',
-    pairing: 'Daily storefront & ad fixes ready before your morning coffee.',
+    id: 'momentum-mint-reserve',
+    name: 'MOMENTUM MINT RESERVE',
+    tagline: 'Solid fundamentals ready for daily marketing automation.',
+    color: '#10B981',
+    dark: '#047857',
+    lid: '#0F172A',
+    inkOnColor: '#FFFFFF',
+    rarity: 'TOP 4% PROFILE',
+    badge: 'BALANCED',
+    roast: 'Core messaging works well; the highest leverage now comes from daily execution speed.',
+    pairing: 'Connect store data to an AI marketing teammate for daily drafts and audits.',
   },
 ];
 
-const SECRET_INGREDIENTS = [
-  '37 tabs open in Chrome',
-  '1 unapproved font license',
-  '4 "final_v3_REAL.png" exports',
-  '62% vibes, 38% panic',
-  '1 viral comment from 2024',
-  '2AM Slack messages to yourself',
-  '100% pure founder stubbornness',
-  '3 half-written newsletter drafts',
+const KEY_ASSETS = [
+  'Homepage hero clarity',
+  'Verified customer reviews',
+  'Post-purchase email sequence',
+  'Specific problem-led ad hooks',
+  'Clear risk-reversal guarantee',
+  'Bundle & subscription options',
 ];
 
-const DAILY_DARES = [
-  'Post one raw behind-the-scenes mistake without polishing it first.',
-  'Kill your weakest 3-line headline and replace it with what customers actually say.',
-  'Turn your funniest customer DM into tomorrow’s opening ad hook.',
-  'Delete 40% of the words on your hero section and ship it.',
-  'Send a voice note to 3 buyers asking why they almost didn’t buy.',
+const DAILY_ACTIONS = [
+  'Rewrite your homepage headline to name the target buyer and main outcome in under 10 words.',
+  'Replace any generic "Learn More" button with a clear action describing the next step.',
+  'Turn your strongest 5-star customer review into tomorrow’s opening ad line.',
+  'Add a Day-3 check-in email helping new buyers get full value from their first order.',
+  'Place shipping clarity and return guarantees directly below your primary buy button.',
 ];
 
-/**
- * Simple deterministic string hash (FNV-1a 32-bit).
- */
 export function hashString(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
@@ -233,11 +227,8 @@ export function hashString(str) {
   return h >>> 0;
 }
 
-/**
- * Generates a complete bespoke Brand Jam result from inputs.
- */
 export function generateBrandJam({ brandName, catId, crimeId, fuelId }) {
-  const cleanBrand = (brandName || '').trim() || 'UNNAMED BRAND';
+  const cleanBrand = (brandName || '').trim() || 'YOUR BRAND';
   const cat = CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
   const crime = CRIMES.find((c) => c.id === crimeId) || CRIMES[0];
   const fuel = FUELS.find((f) => f.id === fuelId) || FUELS[0];
@@ -245,26 +236,26 @@ export function generateBrandJam({ brandName, catId, crimeId, fuelId }) {
   const seedStr = `${cleanBrand.toLowerCase()}|${cat.id}|${crime.id}|${fuel.id}`;
   const h = hashString(seedStr);
 
-  // Pick flavor deterministically from crime + fuel + brand hash
   const catIdx = CATEGORIES.indexOf(cat);
   const crimeIdx = CRIMES.indexOf(crime);
   const flavorIdx = (catIdx * 2 + crimeIdx + fuel.flavorBias + (h % 3)) % FLAVORS.length;
   const flavor = FLAVORS[flavorIdx];
 
-  // Calculate Chaos Score (48 - 99)
-  const rawChaos = 42 + crime.chaos + fuel.chaos + (h % 14);
-  const chaosScore = Math.max(48, Math.min(99, rawChaos));
+  // Overall Readiness / Opportunity Score (48 - 94)
+  const rawScore = 52 + Math.round((40 - crime.chaos) * 0.8) + (fuel.id === 'email' || fuel.id === 'wom' ? 10 : 4) + (h % 14);
+  const chaosScore = Math.max(48, Math.min(94, rawScore));
 
-  // Nutrition Facts % Daily Values (all strictly bounded <= 99%)
-  const delusion = Math.min(99, 54 + (fuel.id === 'delulu' ? 30 : fuel.chaos) + (h % 14));
-  const hooks = Math.min(99, 40 + crime.boost + ((h >> 3) % 21));
-  const anxiety = Math.min(99, 35 + crime.chaos * 2 + ((h >> 6) % 19));
-  const actualStrategy = Math.max(4, Math.min(34, 36 - Math.floor((chaosScore - 50) * 0.55) + ((h >> 9) % 7)));
+  // All breakdown percentages strictly bounded 1% - 99%
+  const clarity = Math.max(28, Math.min(96, 56 + (crime.id === 'unclear' || crime.id === 'bounce' ? -18 : 14) + (h % 15)));
+  const hookStrength = Math.max(30, Math.min(96, 52 + crime.boost + ((h >> 3) % 16)));
+  const consistency = Math.max(24, Math.min(95, 48 + (crime.id === 'cadence' ? -16 : 18) + ((h >> 6) % 16)));
+  const trustProof = Math.max(32, Math.min(94, 54 + (fuel.id === 'wom' || fuel.id === 'product' ? 18 : 4) + ((h >> 9) % 14)));
+  const retentionReadiness = Math.max(18, Math.min(92, 42 + (fuel.id === 'email' || fuel.id === 'community' ? 28 : 0) - (crime.id === 'retention' || crime.id === 'discounts' ? 16 : 0) + ((h >> 12) % 12)));
 
-  const secretIngredient = SECRET_INGREDIENTS[h % SECRET_INGREDIENTS.length];
+  const secretIngredient = KEY_ASSETS[h % KEY_ASSETS.length];
   const batchNumber = `#${String(2026)}${String((h % 89) + 10)}`;
   const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
-  const dailyDare = DAILY_DARES[(dayOfYear + h) % DAILY_DARES.length];
+  const dailyDare = DAILY_ACTIONS[(dayOfYear + h) % DAILY_ACTIONS.length];
 
   return {
     brandName: cleanBrand.toUpperCase(),
@@ -276,11 +267,16 @@ export function generateBrandJam({ brandName, catId, crimeId, fuelId }) {
     chaosScore,
     batchNumber,
     nutrition: [
-      { label: 'Founder Delusion', pct: `${delusion}%`, note: delusion >= 90 ? 'MAXIMUM' : 'HIGH' },
-      { label: crime.metric, pct: `${hooks}%`, note: hooks >= 75 ? 'SPICY' : 'STEADY' },
-      { label: 'ROAS / Growth Anxiety', pct: `${anxiety}%`, note: anxiety >= 70 ? 'ELEVATED' : 'CHILL' },
-      { label: '2AM Canva Tweaks', pct: `${48 + (h % 45)}%`, note: 'DAILY' },
-      { label: 'Actual Strategy', pct: `${actualStrategy}%`, note: actualStrategy <= 15 ? 'CRITICALLY LOW' : 'GROWING', highlight: true },
+      { label: 'Message Clarity', pct: `${clarity}%`, note: clarity >= 72 ? 'SOLID' : 'NEEDS FOCUS' },
+      { label: 'Hook Strength', pct: `${hookStrength}%`, note: hookStrength >= 72 ? 'STRONG' : 'AVERAGE' },
+      { label: 'Trust & Social Proof', pct: `${trustProof}%`, note: trustProof >= 70 ? 'CREDIBLE' : 'ADD PROOF' },
+      { label: 'Publishing Consistency', pct: `${consistency}%`, note: consistency >= 70 ? 'STEADY' : 'GAPS' },
+      {
+        label: 'Retention Readiness',
+        pct: `${retentionReadiness}%`,
+        note: retentionReadiness <= 45 ? 'HIGH OPPORTUNITY' : 'HEALTHY',
+        highlight: true,
+      },
     ],
     secretIngredient,
     dailyDare,
@@ -293,9 +289,6 @@ export function generateBrandJam({ brandName, catId, crimeId, fuelId }) {
   };
 }
 
-/**
- * Compact URL-safe base64 token for ?vs= friend duel mode.
- */
 export function encodeVsToken(obj) {
   try {
     const json = JSON.stringify(obj);
@@ -320,7 +313,7 @@ export function decodeVsToken(token) {
     return {
       brandName: String(data.b).slice(0, 24).toUpperCase(),
       flavor,
-      chaosScore: Number(data.s) || 75,
+      chaosScore: Number(data.s) || 70,
       catId: data.c || 'd2c',
     };
   } catch {
@@ -329,17 +322,17 @@ export function decodeVsToken(token) {
 }
 
 const COLLAB_VERDICTS = [
-  { min: 88, title: 'CHAOTIC POWER COUPLE', pitch: 'Drop a co-branded mystery box tonight, sell out in 4 hours, and let Jammie write the chaos.' },
-  { min: 74, title: 'DANGEROUSLY COMPATIBLE', pitch: 'Swap audiences via one shared meme reel—both feeds win before breakfast.' },
-  { min: 60, title: 'SPICY FRENEMIES', pitch: 'Fake a playful brand beef in the comments, then launch a joint bundle on Friday.' },
-  { min: 0, title: 'OPPOSITES ATTRACT', pitch: 'One brings the packaging, the other brings the delusion. Weirdly, it converts.' },
+  { min: 88, title: 'STRONG PARTNERSHIP FIT', pitch: 'Complementary audience strengths—ideal for a joint bundle, newsletter swap, or co-branded launch.' },
+  { min: 74, title: 'HIGH SYNERGY', pitch: 'Sharing audience insights and cross-promoting one clear offer can lower acquisition costs for both brands.' },
+  { min: 60, title: 'COMPLEMENTARY STRENGTHS', pitch: 'One brand brings top-of-funnel reach while the other brings stronger retention habits.' },
+  { min: 0, title: 'DISTINCT PROFILES', pitch: 'Different growth bottlenecks—useful benchmark for comparing conversion and retention metrics.' },
 ];
 
 export function computeCollabVerdict(myResult, rival) {
   if (!rival) return null;
   const diff = Math.abs(myResult.chaosScore - rival.chaosScore);
   const seed = hashString(`${myResult.brandName}:${rival.brandName}`);
-  const score = Math.max(52, Math.min(98, 96 - diff + (seed % 9) - 4));
+  const score = Math.max(54, Math.min(96, 94 - diff + (seed % 8) - 3));
   const tier = COLLAB_VERDICTS.find((v) => score >= v.min) || COLLAB_VERDICTS[COLLAB_VERDICTS.length - 1];
   return {
     score,

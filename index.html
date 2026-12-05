@@ -81,68 +81,68 @@
       </div>
     </header>
 
-    <!-- 2-Mode Switcher: Brand Jam Jar vs Dark Cyberpunk Retention Audit -->
+    <!-- 2-Mode Switcher -->
     <nav class="mode-switch" aria-label="Experience mode">
-      <button id="modeJamBtn" class="mode-tab active" type="button">🍓 BRAND JAM JAR</button>
-      <button id="modeCyberBtn" class="mode-tab cyber-tab" type="button">⚡ CYBER-AUDIT // DARK</button>
+      <button id="modeJamBtn" class="mode-tab active" type="button">Brand Profile Jar</button>
+      <button id="modeCyberBtn" class="mode-tab cyber-tab" type="button">Website &amp; Retention Audit</button>
     </nav>
 
-    <!-- Friend Duel Challenge Banner (only visible when opened via ?vs= link) -->
-    <div id="duelBanner" class="duel-banner hidden" role="region" aria-label="Brand Duel Challenge">
-      <span class="duel-pill">⚔️ BRAND DUEL</span>
+    <!-- Peer Comparison Banner (only visible when opened via ?vs= link) -->
+    <div id="duelBanner" class="duel-banner hidden" role="region" aria-label="Brand Comparison">
+      <span class="duel-pill">BRAND BENCHMARK</span>
       <p id="duelText"></p>
     </div>
 
     <!-- Hero -->
     <section id="heroSection" class="hero">
-      <div class="edition-tag" id="editionTag">🍓 DEC 2026 · ZERO SIGN-UP · 15 SEC</div>
-      <h1 id="heroTitle">WHAT FLAVOR IS YOUR <span class="accent">BRAND'S CHAOS?</span></h1>
-      <p id="heroSub" class="sub">3 taps, zero sign-up. Get your brand's collectible Jam Jar, Marketing Nutrition Facts &amp; Creative Director roast.</p>
+      <div class="edition-tag" id="editionTag">NO SIGN-UP · 15-SECOND DIAGNOSTIC</div>
+      <h1 id="heroTitle">DIAGNOSE YOUR <span class="accent">BRAND PROFILE.</span></h1>
+      <p id="heroSub" class="sub">Three quick inputs, zero sign-up. Get your Brand Profile Jar, Marketing Breakdown, and primary growth recommendation.</p>
     </section>
 
     <!-- Workbench (3-Tap Builder) -->
     <main id="builderView" class="workbench">
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">0</span> Brand or founder name</span>
-          <span class="step-hint">optional · 1 word</span>
+          <span class="step-title"><span class="step-num">0</span> Brand or company name</span>
+          <span class="step-hint">optional</span>
         </div>
         <div class="brand-input-row">
-          <input id="brandNameInput" class="brand-input" type="text" maxlength="24" placeholder="e.g. Brew & Chaos" autocomplete="off" />
-          <button id="diceBtn" class="dice-btn" type="button" title="Random brand name">🎲 Random</button>
+          <input id="brandNameInput" class="brand-input" type="text" maxlength="24" placeholder="e.g. Northstar Goods" autocomplete="off" />
+          <button id="diceBtn" class="dice-btn" type="button" title="Sample brand name">Sample</button>
         </div>
       </div>
 
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">1</span> What do you actually run?</span>
-          <span class="step-hint">tap 1</span>
+          <span class="step-title"><span class="step-num">1</span> Business model</span>
+          <span class="step-hint">select 1</span>
         </div>
         <div id="catGrid" class="chip-grid cols-3"></div>
       </div>
 
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">2</span> Your 11:47 PM marketing crime</span>
-          <span class="step-hint">tap 1</span>
+          <span class="step-title"><span class="step-num">2</span> Primary marketing bottleneck</span>
+          <span class="step-hint">select 1</span>
         </div>
         <div id="crimeGrid" class="chip-grid"></div>
       </div>
 
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">3</span> What's holding it together?</span>
-          <span class="step-hint">tap 1</span>
+          <span class="step-title"><span class="step-num">3</span> Current growth driver</span>
+          <span class="step-hint">select 1</span>
         </div>
         <div id="fuelGrid" class="chip-grid"></div>
       </div>
 
       <div class="mix-cta-wrap">
         <button id="mixBtn" class="mix-btn" type="button">
-          <span>POP &amp; MIX MY JAM</span>
+          <span>GENERATE BRAND PROFILE</span>
           <span>→</span>
         </button>
-        <div class="mix-sub">No email. No login. Instant share card for WhatsApp &amp; LinkedIn.</div>
+        <div class="mix-sub">No email or login required. Exportable summary card for LinkedIn and WhatsApp.</div>
       </div>
     </main>
 
@@ -157,8 +157,8 @@
         <circle cx="45" cy="48" r="3.5" fill="#1E1412" />
         <circle cx="77" cy="48" r="3.5" fill="#1E1412" />
       </svg>
-      <h2>SHAKING YOUR JAR...</h2>
-      <p id="mixingStatus">Calculating Founder Delusion %</p>
+      <h2>ANALYZING BRAND PROFILE...</h2>
+      <p id="mixingStatus">Evaluating clarity and retention readiness</p>
     </section>
 
     <!-- Result View -->
@@ -167,20 +167,20 @@
         <div class="result-main">
           <article class="result-card">
             <div class="result-top-bar">
-              <span id="resBatch">BATCH #202642</span>
-              <span id="resRarity" class="rarity-pill">TOP 3.8% UNHINGED</span>
+              <span id="resBatch">PROFILE #202642</span>
+              <span id="resRarity" class="rarity-pill">TOP 12% PROFILE</span>
             </div>
 
             <div class="result-hero">
               <div id="resJarMount" class="result-jar-wrap"></div>
               <div>
-                <div id="resKicker" class="flavor-kicker">BREW &amp; CHAOS · D2C</div>
-                <h2 id="resFlavorName" class="flavor-name">MIDNIGHT DELULU RASPBERRY</h2>
+                <div id="resKicker" class="flavor-kicker">NORTHSTAR GOODS · D2C</div>
+                <h2 id="resFlavorName" class="flavor-name">CONVERSION-FIRST BERRY</h2>
                 <p id="resTagline" class="flavor-tagline"></p>
                 <div class="chaos-meter">
                   <div class="chaos-row">
-                    <span>CHAOS LEVEL</span>
-                    <span id="resChaosVal">88 / 100</span>
+                    <span>GROWTH READINESS</span>
+                    <span id="resChaosVal">78 / 100</span>
                   </div>
                   <div class="chaos-track">
                     <div id="resChaosBar" class="chaos-fill" style="width: 0%"></div>
@@ -189,25 +189,25 @@
               </div>
             </div>
 
-            <!-- Collab Duel Result (only if ?vs= was provided) -->
+            <!-- Peer Benchmark Result (only if ?vs= was provided) -->
             <div id="collabBox" class="collab-box hidden">
               <div class="collab-head">
-                <span id="collabBadge" class="collab-badge">⚔️ BRAND COLLAB VERDICT</span>
+                <span id="collabBadge" class="collab-badge">PARTNERSHIP FIT</span>
                 <span id="collabScore" class="collab-score">92%</span>
               </div>
               <p id="collabPitch"></p>
             </div>
 
-            <!-- Nutrition Facts -->
+            <!-- Marketing Breakdown -->
             <div class="nutrition-box">
               <div class="nutrition-header">
-                <h3>MARKETING NUTRITION FACTS</h3>
-                <span>Serving: 1 Launch</span>
+                <h3>MARKETING BREAKDOWN</h3>
+                <span>Profile Summary</span>
               </div>
               <div id="nutritionRows"></div>
 
               <div class="roast-box">
-                <div class="roast-kicker">🔥 CREATIVE DIRECTOR ROAST</div>
+                <div class="roast-kicker">KEY DIAGNOSIS</div>
                 <p id="resRoast" class="roast-quote"></p>
                 <p id="resMeta" class="roast-meta"></p>
               </div>
@@ -216,23 +216,23 @@
         </div>
 
         <aside class="result-side">
-          <!-- One-Tap Viral Share Panel -->
-          <section class="share-panel" aria-label="Share your jar">
-            <h3>SEND IT TO THE GROUP CHAT</h3>
-            <p class="share-sub">Challenge a founder friend — they land straight on the toy and get a Collab Score against your jar.</p>
+          <!-- Share Panel -->
+          <section class="share-panel" aria-label="Share your brand profile">
+            <h3>SHARE OR COMPARE</h3>
+            <p class="share-sub">Send this summary to a peer or teammate to compare growth readiness side by side.</p>
             <div class="share-grid">
-              <button id="shareWaBtn" class="share-btn wa" type="button">💬 WhatsApp</button>
-              <button id="shareLiBtn" class="share-btn li" type="button">in LinkedIn</button>
-              <button id="downloadCardBtn" class="share-btn dl" type="button">🖼️ Save Share Card</button>
-              <button id="copyLinkBtn" class="share-btn copy" type="button">🔗 Copy Duel Link</button>
-              <button id="bookmarkJamBtn" class="share-btn bm full-span" type="button">📌 Bookmark This Brand Jar</button>
+              <button id="shareWaBtn" class="share-btn wa" type="button">WhatsApp</button>
+              <button id="shareLiBtn" class="share-btn li" type="button">LinkedIn</button>
+              <button id="downloadCardBtn" class="share-btn dl" type="button">Save Card PNG</button>
+              <button id="copyLinkBtn" class="share-btn copy" type="button">Copy Link</button>
+              <button id="bookmarkJamBtn" class="share-btn bm full-span" type="button">📌 Bookmark Brand Profile</button>
             </div>
           </section>
 
           <!-- Jammie Waitlist Off-ramp -->
           <section class="waitlist-card">
-            <h3>EVERY BIG BRAND STARTED AS A JAM SESSION.</h3>
-            <p id="waitlistCopy">Jammie is the AI teammate that drafts your daily ads, reels &amp; storefront fixes—so you only bring the madness.</p>
+            <h3>TURN DIAGNOSIS INTO DAILY EXECUTION.</h3>
+            <p id="waitlistCopy">Jammie connects to your store and drafts daily ads, emails, and landing-page improvements—ready for your approval.</p>
             <a id="resultWaitlistBtn" class="waitlist-cta" href="https://jammie.ai/waitlist" target="_blank" rel="noopener">
               <span>Join Jammie's Waitlist</span>
               <span>→</span>
@@ -240,78 +240,76 @@
           </section>
 
           <div class="dare-strip">
-            <strong>🎯 Today's 5-Second Brand Dare</strong>
+            <strong>Recommended Next Action</strong>
             <span id="dailyDareText"></span>
           </div>
 
           <div class="remix-row">
-            <button id="remixBtn" class="remix-btn" type="button">↺ Mix another brand jar</button>
+            <button id="remixBtn" class="remix-btn" type="button">↺ Run another brand</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ===================================================
-         DARK CYBERPUNK BRAND RETENTION & SCROLL-STOP AUDIT
-         =================================================== -->
+    <!-- Website & Retention Audit -->
     <main id="cyberBuilderView" class="cyber-workbench hidden">
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">01</span> Brand Website URL (Live Scan)</span>
-          <span class="step-hint">ANALYZES REAL SITE HTML</span>
+          <span class="step-title"><span class="step-num">01</span> Brand Website URL</span>
+          <span class="step-hint">SCANS LIVE PAGE</span>
         </div>
         <input id="cyberUrlInput" class="cyber-input" type="url" placeholder="https://yourbrand.com (e.g. https://jammie.ai)" style="margin-bottom:8px;" />
-        <input id="cyberBrandInput" class="cyber-input" type="text" maxlength="28" placeholder="Brand name (optional — auto-detected from URL)" style="margin-bottom:8px;" />
-        <textarea id="cyberHookInput" class="cyber-input cyber-textarea" maxlength="180" placeholder="Optional: override headline or paste your ad hook (leave blank to scan site H1)..."></textarea>
+        <input id="cyberBrandInput" class="cyber-input" type="text" maxlength="28" placeholder="Brand name (optional — detected from URL)" style="margin-bottom:8px;" />
+        <textarea id="cyberHookInput" class="cyber-input cyber-textarea" maxlength="180" placeholder="Optional: paste a specific ad headline to test instead of the homepage heading..."></textarea>
         <div class="preset-row" id="cyberPresetRow"></div>
       </div>
 
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">02</span> Where Customers Find You</span>
-          <span class="step-hint">ATTENTION WINDOW</span>
+          <span class="step-title"><span class="step-num">02</span> Primary acquisition channel</span>
+          <span class="step-hint">select 1</span>
         </div>
         <div id="cyberChannelGrid" class="chip-grid"></div>
       </div>
 
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">03</span> How You Sell &amp; Retain Buyers</span>
-          <span class="step-hint">REPEAT-BUY RATE</span>
+          <span class="step-title"><span class="step-num">03</span> Purchase &amp; retention model</span>
+          <span class="step-hint">select 1</span>
         </div>
         <div id="cyberOfferGrid" class="chip-grid"></div>
       </div>
 
       <div class="step-block">
         <div class="step-label">
-          <span class="step-title"><span class="step-num">04</span> How Often You Show Up</span>
-          <span class="step-hint">RECALL DECAY</span>
+          <span class="step-title"><span class="step-num">04</span> Publishing frequency</span>
+          <span class="step-hint">select 1</span>
         </div>
         <div id="cyberCadenceGrid" class="chip-grid cols-3"></div>
       </div>
 
       <div class="mix-cta-wrap">
         <button id="cyberRunBtn" class="cyber-run-btn" type="button">
-          SCAN URL &amp; DIAGNOSE BUSINESS →
+          ANALYZE WEBSITE &amp; RETENTION →
         </button>
-        <div id="cyberScanStatus" class="mix-sub" style="color:#9CA3AF;">Fetches real page headline, CTAs, social proof &amp; retention gaps.</div>
+        <div id="cyberScanStatus" class="mix-sub" style="color:#9CA3AF;">Inspects live page heading, buttons, social proof, and retention gaps.</div>
       </div>
     </main>
 
-    <!-- Cyber Result View -->
+    <!-- Audit Result View -->
     <section id="cyberResultView" class="result-view hidden">
       <div class="result-layout">
         <div class="result-main">
           <article class="cyber-result-card">
             <div class="cyber-hud-bar">
-              <span id="cyberResBrand" style="color:#38BDF8;">AUDIT // YOUR BRAND</span>
-              <span id="cyberResGrade" class="cyber-grade-pill">LEAKING CUSTOMERS</span>
+              <span id="cyberResBrand" style="color:#38BDF8;">WEBSITE AUDIT // YOUR BRAND</span>
+              <span id="cyberResGrade" class="cyber-grade-pill">NEEDS ATTENTION</span>
             </div>
 
             <!-- Live URL Snapshot -->
             <div id="siteSnapshotBox" class="cyber-section hidden">
               <div class="cyber-sec-title">
-                <span>🔍 LIVE SITE SNAPSHOT (EXTRACTED FROM URL)</span>
+                <span>LIVE WEBSITE SNAPSHOT</span>
                 <span id="snapshotMetaPill" class="formula-pill">200 OK</span>
               </div>
               <div id="snapshotContent" class="snapshot-body"></div>
@@ -320,20 +318,20 @@
             <div class="cyber-kpi-grid" id="cyberKpiGrid"></div>
 
             <div class="cyber-chart-grid">
-              <!-- Attention Survival Curve -->
+              <!-- Attention Curve -->
               <div class="cyber-section">
                 <div class="cyber-sec-title">
-                  <span>📉 HOW FAST VISITORS SCROLL PAST (FIRST 12 SECONDS)</span>
-                  <span class="formula-pill">S(t) = exp(-(t/λ)^1.35)</span>
+                  <span>VISITOR ATTENTION (FIRST 12 SECONDS)</span>
+                  <span class="formula-pill">ESTIMATED RETENTION</span>
                 </div>
                 <svg id="attentionChartSvg" class="cyber-chart-svg" viewBox="0 0 560 175"></svg>
               </div>
 
-              <!-- Retention Curve -->
+              <!-- 90-Day Retention Curve -->
               <div class="cyber-section">
                 <div class="cyber-sec-title">
-                  <span>📈 90-DAY CUSTOMER RETENTION: NOW VS WITH JAMMIE</span>
-                  <span class="formula-pill">R(t) = (1-c)e^(-λt) + c</span>
+                  <span>90-DAY CUSTOMER RETENTION FORECAST</span>
+                  <span class="formula-pill">CURRENT VS WITH JAMMIE</span>
                 </div>
                 <svg id="retentionChartSvg" class="cyber-chart-svg" viewBox="0 0 560 185"></svg>
               </div>
@@ -343,16 +341,16 @@
               <!-- Root Causes -->
               <div class="cyber-section">
                 <div class="cyber-sec-title">
-                  <span>⚠️ WHY CUSTOMERS LEAVE &amp; WHAT YOU'RE PROBABLY DOING WRONG</span>
-                  <span id="cyberEntropyTag" class="formula-pill">CLARITY AUDIT</span>
+                  <span>WHY VISITORS LEAVE &amp; CUSTOMERS DO NOT RETURN</span>
+                  <span id="cyberEntropyTag" class="formula-pill">DIAGNOSIS</span>
                 </div>
                 <div id="cyberReasonsList" class="reason-list"></div>
               </div>
 
-              <!-- Patch Protocols + How Jammie Fixes It -->
+              <!-- Recommended Fixes + Jammie -->
               <div class="cyber-section">
                 <div class="cyber-sec-title">
-                  <span>✅ WHAT TO FIX RIGHT NOW + HOW JAMMIE SOLVES IT</span>
+                  <span>RECOMMENDED FIXES &amp; HOW JAMMIE HELPS</span>
                   <span class="formula-pill">ACTION PLAN</span>
                 </div>
                 <div id="cyberPatchesList" class="patch-list"></div>
@@ -363,105 +361,105 @@
 
         <aside class="result-side">
           <section class="cyber-share-panel">
-            <h3>EXPORT CYBER-AUDIT CARD</h3>
-            <p class="share-sub">Challenge another founder to beat your Scroll-Stop % &amp; 30-Day Retention Score.</p>
+            <h3>EXPORT AUDIT REPORT</h3>
+            <p class="share-sub">Share this diagnostic summary or bookmark it for your team.</p>
             <div class="share-grid">
-              <button id="cyberWaBtn" class="share-btn wa" type="button">💬 WhatsApp</button>
-              <button id="cyberLiBtn" class="share-btn li" type="button">in LinkedIn</button>
-              <button id="cyberDlBtn" class="share-btn dl" type="button">🖼️ Save HUD Card</button>
-              <button id="cyberCopyBtn" class="share-btn copy" type="button">🔗 Copy Audit Link</button>
-              <button id="bookmarkCyberBtn" class="share-btn bm full-span" type="button">📌 Bookmark This Site Audit</button>
+              <button id="cyberWaBtn" class="share-btn wa" type="button">WhatsApp</button>
+              <button id="cyberLiBtn" class="share-btn li" type="button">LinkedIn</button>
+              <button id="cyberDlBtn" class="share-btn dl" type="button">Save Card PNG</button>
+              <button id="cyberCopyBtn" class="share-btn copy" type="button">Copy Link</button>
+              <button id="bookmarkCyberBtn" class="share-btn bm full-span" type="button">📌 Bookmark Site Audit</button>
             </div>
           </section>
 
           <section class="cyber-waitlist-card">
-            <h3>PATCH YOUR RETENTION WITH JAMMIE.</h3>
-            <p id="cyberWaitlistCopy">Jammie reads your store, ads, and customer reviews—then drafts daily pattern-interrupt hooks, retention email rituals, and storefront fixes automatically.</p>
+            <h3>IMPROVE RETENTION WITH JAMMIE.</h3>
+            <p id="cyberWaitlistCopy">Jammie reviews your storefront, ads, and customer feedback to prepare daily headlines, follow-up emails, and conversion updates.</p>
             <a id="cyberWaitlistBtn" class="cyber-waitlist-cta" href="https://jammie.ai/waitlist" target="_blank" rel="noopener">
-              <span>Deploy Jammie (Join Waitlist)</span>
+              <span>Join Jammie's Waitlist</span>
               <span>→</span>
             </a>
           </section>
 
           <div class="remix-row">
-            <button id="cyberRemixBtn" class="cyber-remix-btn" type="button">↺ Audit another brand or hook</button>
+            <button id="cyberRemixBtn" class="cyber-remix-btn" type="button">↺ Audit another website</button>
           </div>
         </aside>
       </div>
     </section>
 
     <!-- ===================================================
-         SIGNAL-ONLY INTERACTIVE HUB (HOOK LAB, A/B GAME, JAMMIE MATRIX)
+         INTERACTIVE BRAND DIAGNOSTIC LAB (PURE SIGNAL)
          =================================================== -->
     <section id="engagementHub" class="signal-hub" aria-label="Interactive Brand Growth Lab">
       <div class="hub-grid-2">
-        <!-- 1. Live 5-Second Hook Tester -->
+        <!-- 1. Live Opening Headline Tester -->
         <article class="hub-card">
           <div class="hub-head">
-            <span class="hub-kicker">⚡ LIVE HOOK TESTER</span>
-            <span id="liveHookBadge" class="hub-pill">TYPE TO TEST</span>
+            <span class="hub-kicker">HEADLINE CLARITY CHECK</span>
+            <span id="liveHookBadge" class="hub-pill">LIVE CHECK</span>
           </div>
-          <h2>WOULD PEOPLE SCROLL PAST YOUR AD LINE?</h2>
-          <p class="hub-sub">Type any reel opener, subject line, or hero headline—scored live in real time.</p>
-          <input id="liveHookInput" class="cyber-input" type="text" maxlength="140" value="Premium quality skincare solutions designed to elevate your routine" placeholder="Type an ad hook or headline..." />
+          <h2>TEST YOUR OPENING HEADLINE</h2>
+          <p class="hub-sub">Enter an ad headline, email subject line, or hero statement to check clarity and vague phrasing.</p>
+          <input id="liveHookInput" class="cyber-input" type="text" maxlength="140" value="Quality skincare solutions designed to elevate your daily routine" placeholder="Enter a headline to evaluate..." />
           <div class="preset-row" id="hookTesterPresets"></div>
           <div class="hook-score-row">
             <div class="hook-stat">
-              <span class="hs-lbl">STOP-SCROLL SCORE</span>
+              <span class="hs-lbl">CLARITY SCORE</span>
               <strong id="liveHookScore" class="hs-val">34 / 100</strong>
             </div>
             <div class="hook-stat">
-              <span class="hs-lbl">1.7s SURVIVAL</span>
+              <span class="hs-lbl">FIRST-3S ATTENTION</span>
               <strong id="liveHookSurvival" class="hs-val">28%</strong>
             </div>
             <div class="hook-stat">
-              <span class="hs-lbl">FLUFF / BUZZWORDS</span>
+              <span class="hs-lbl">VAGUE WORDS</span>
               <strong id="liveHookFluff" class="hs-val">4 found</strong>
             </div>
           </div>
           <div id="liveHookVerdict" class="hook-verdict-box"></div>
         </article>
 
-        <!-- 2. 3-Round Scroll-Winner Mini-Game -->
+        <!-- 2. 3-Round Headline Comparison -->
         <article class="hub-card">
           <div class="hub-head">
-            <span class="hub-kicker">🎯 MARKETER INSTINCT DUEL</span>
+            <span class="hub-kicker">HEADLINE BENCHMARK</span>
             <span id="abScorePill" class="hub-pill">SCORE: 0 / 3</span>
           </div>
-          <h2>GUESS WHICH HOOK WINS THE FEED</h2>
-          <p class="hub-sub">3 real A/B brand pairs. Pick the line that holds attention past 1.7 seconds.</p>
+          <h2>WHICH HEADLINE KEEPS MORE VISITORS?</h2>
+          <p class="hub-sub">Compare three real messaging pairs to see why specific proof outperforms generic claims.</p>
           <div id="abGameMount" class="ab-game-mount"></div>
           <div id="abFinalBar" class="ab-final-bar hidden">
             <span id="abFinalText"></span>
             <div class="ab-final-btns">
-              <button id="abShareBtn" class="bm-mini-btn" type="button">💬 Share Score</button>
-              <button id="abResetBtn" class="bm-mini-btn" type="button">↺ Play Again</button>
+              <button id="abShareBtn" class="bm-mini-btn" type="button">Share Score</button>
+              <button id="abResetBtn" class="bm-mini-btn" type="button">Reset</button>
             </div>
           </div>
         </article>
       </div>
 
-      <!-- 3. Interactive Jammie 8-Card Capability Explorer -->
+      <!-- 3. Interactive Jammie 8-Channel Explorer -->
       <article class="hub-card jammie-matrix-card">
         <div class="hub-head">
-          <span class="hub-kicker">🍯 HOW JAMMIE HANDLES THE BORING BITS</span>
-          <span class="hub-pill">NOTHING SHIPS WITHOUT YOUR YES</span>
+          <span class="hub-kicker">HOW JAMMIE SUPPORTS YOUR TEAM</span>
+          <span class="hub-pill">HUMAN APPROVAL REQUIRED</span>
         </div>
         <div class="matrix-layout">
           <div>
-            <h2>EVERY MORNING AT 9 AM, JAMMIE DRAFTS YOUR NEXT MOVE.</h2>
-            <p class="hub-sub">Tap any channel below to see what Jammie builds from your store, ads, and customer reviews.</p>
+            <h2>DAILY MARKETING DRAFTS PREPARED FOR APPROVAL.</h2>
+            <p class="hub-sub">Select a workflow below to see what Jammie generates from your storefront, ads, and customer reviews.</p>
             <div id="jammieCapTabs" class="cap-tabs-grid"></div>
           </div>
           <div id="jammieCapPreview" class="cap-preview-box"></div>
         </div>
       </article>
 
-      <!-- 4. Collectible Flavor Showcase Strip -->
+      <!-- 4. Brand Profile Examples -->
       <article class="hub-card">
         <div class="hub-head">
-          <span class="hub-kicker">🍓 12 COLLECTIBLE BRAND FLAVORS</span>
-          <button id="jumpToTopBtn" class="bm-mini-btn" type="button">Mix Yours Above ↑</button>
+          <span class="hub-kicker">EXAMPLE BRAND PROFILES</span>
+          <button id="jumpToTopBtn" class="bm-mini-btn" type="button">Create Yours Above ↑</button>
         </div>
         <div id="flavorShowcaseGrid" class="flavor-showcase-grid"></div>
       </article>

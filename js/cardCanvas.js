@@ -97,10 +97,10 @@ function drawJammieJar(ctx, cx, cy, flavor, brandName) {
   ctx.font = '700 17px "JetBrains Mono", monospace';
   ctx.fillText(flavor.badge, 0, 62);
 
-  // Small wavy divider
+  // Small label footer
   ctx.fillStyle = '#1E1412';
   ctx.font = '600 15px "JetBrains Mono", monospace';
-  ctx.fillText('100% PURE CHAOS', 0, 86);
+  ctx.fillText('BRAND PROFILE', 0, 86);
 
   // Lid
   ctx.save();
@@ -198,9 +198,9 @@ export async function renderShareCardBlob(result, collab = null) {
   ctx.fillText(`${result.cat.label.toUpperCase()}`, 454, 227);
 
   // Brand name
-  ctx.fillStyle = '#00F0FF';
+  ctx.fillStyle = '#38BDF8';
   ctx.font = '700 24px "JetBrains Mono", monospace';
-  ctx.fillText(`${result.brandName}'S OFFICIAL FLAVOR:`, 430, 286);
+  ctx.fillText(`${result.brandName} BRAND PROFILE:`, 430, 286);
 
   // Flavor Title (wrapped)
   ctx.fillStyle = '#FFFFFF';
@@ -212,7 +212,7 @@ export async function renderShareCardBlob(result, collab = null) {
   ctx.font = '600 26px "Hanken Grotesk", sans-serif';
   wrapText(ctx, result.flavor.tagline, 430, afterTitleY, 550, 34);
 
-  // Chaos Meter pill
+  // Readiness Meter pill
   const meterY = Math.max(afterTitleY + 74, 510);
   ctx.fillStyle = '#161923';
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
@@ -223,9 +223,9 @@ export async function renderShareCardBlob(result, collab = null) {
 
   ctx.fillStyle = '#F3F4F6';
   ctx.font = '700 23px "JetBrains Mono", monospace';
-  ctx.fillText(`CHAOS LEVEL: ${result.chaosScore}/100`, 454, meterY + 43);
+  ctx.fillText(`GROWTH READINESS: ${result.chaosScore}/100`, 454, meterY + 43);
 
-  // Progress bar inside chaos box
+  // Progress bar inside meter box
   ctx.fillStyle = '#232838';
   roundRect(ctx, 765, meterY + 22, 204, 26, 999);
   ctx.fill();
@@ -233,7 +233,7 @@ export async function renderShareCardBlob(result, collab = null) {
   roundRect(ctx, 765, meterY + 22, Math.round(204 * (result.chaosScore / 100)), 26, 999);
   ctx.fill();
 
-  // Nutrition Facts Box
+  // Breakdown Box
   const nutY = 612;
   ctx.fillStyle = '#151822';
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
@@ -244,12 +244,12 @@ export async function renderShareCardBlob(result, collab = null) {
 
   ctx.fillStyle = '#F9FAFB';
   ctx.font = '900 44px "Sofia Sans Extra Condensed", sans-serif';
-  ctx.fillText('MARKETING NUTRITION FACTS', 108, nutY + 52);
+  ctx.fillText('MARKETING BREAKDOWN', 108, nutY + 52);
 
   ctx.fillStyle = '#9CA3AF';
   ctx.font = '500 20px "JetBrains Mono", monospace';
   ctx.textAlign = 'right';
-  ctx.fillText('Serving: 1 Unhinged Launch', W - 108, nutY + 48);
+  ctx.fillText('Profile Summary', W - 108, nutY + 48);
   ctx.textAlign = 'left';
 
   // Thick divider
@@ -273,7 +273,7 @@ export async function renderShareCardBlob(result, collab = null) {
     rowY += 48;
   });
 
-  // Roast Box
+  // Diagnosis Box
   const roastY = 1002;
   ctx.fillStyle = '#161923';
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
@@ -286,7 +286,7 @@ export async function renderShareCardBlob(result, collab = null) {
   ctx.font = '700 20px "JetBrains Mono", monospace';
   ctx.textAlign = 'left';
   ctx.fillText(
-    collab ? `⚔️ COLLAB SCORE: ${collab.score}% · ${collab.title}` : 'CREATIVE DIRECTOR ROAST',
+    collab ? `PARTNERSHIP FIT: ${collab.score}% · ${collab.title}` : 'KEY DIAGNOSIS',
     108,
     roastY + 44
   );
@@ -296,7 +296,7 @@ export async function renderShareCardBlob(result, collab = null) {
   const quote = collab ? `"${collab.pitch}"` : `"${result.flavor.roast}"`;
   wrapText(ctx, quote, 108, roastY + 90, W - 216, 38);
 
-  // Footer Viral Loop Prompt
+  // Footer Prompt
   ctx.fillStyle = '#059669';
   roundRect(ctx, 72, 1212, W - 144, 66, 16);
   ctx.fill();
@@ -304,7 +304,7 @@ export async function renderShareCardBlob(result, collab = null) {
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '800 27px "Hanken Grotesk", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('Built with Jammie · Mix your brand jam in 15s & compare →', W / 2, 1255);
+  ctx.fillText('Built with Jammie · Run your 15-second brand check →', W / 2, 1255);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), 'image/png', 0.95);
@@ -365,7 +365,7 @@ export async function renderCyberCardBlob(audit) {
   ctx.fillStyle = '#7DD3FC';
   ctx.font = '700 22px "JetBrains Mono", monospace';
   ctx.textAlign = 'left';
-  ctx.fillText('JAMMIE // BRAND SIGNAL AUDIT', 96, 113);
+  ctx.fillText('JAMMIE · WEBSITE & RETENTION AUDIT', 96, 113);
 
   ctx.fillStyle = '#FCD34D';
   ctx.textAlign = 'right';
@@ -375,17 +375,17 @@ export async function renderCyberCardBlob(audit) {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#9CA3AF';
   ctx.font = '700 22px "JetBrains Mono", monospace';
-  ctx.fillText(`SIGNAL DIAGNOSTIC // ${audit.channel.label.toUpperCase()}`, 72, 198);
+  ctx.fillText(`AUDIT REPORT · ${audit.channel.label.toUpperCase()}`, 72, 198);
 
   ctx.fillStyle = '#F9FAFB';
   ctx.font = '900 72px "Sofia Sans Extra Condensed", sans-serif';
   ctx.fillText(audit.brandName, 72, 272);
 
-  // 3 Telemetry KPI Boxes
+  // 3 KPI Boxes
   const kpis = [
-    { label: 'SCROLL-STOP P(stop)', val: `${audit.math.scrollStopPct}%`, sub: `1.7s survival: ${audit.math.t17SurvivalPct}%`, col: '#38BDF8' },
-    { label: '30D RETENTION R(30)', val: `${audit.math.r30}%`, sub: `Patched: ${audit.math.patchedR30}% (+${audit.math.r30Lift}%)`, col: '#34D399' },
-    { label: 'VIRAL K-FACTOR', val: `${audit.math.kCurrent}`, sub: `5-cycle reach: ${audit.math.reachCurrent}x → ${audit.math.reachTarget}x`, col: '#6EE7B7' },
+    { label: 'OPENING ATTENTION', val: `${audit.math.scrollStopPct}%`, sub: `Past 1.7s: ${audit.math.t17SurvivalPct}%`, col: '#38BDF8' },
+    { label: '30-DAY RETENTION', val: `${audit.math.r30}%`, sub: `With Jammie: ${audit.math.patchedR30}% (+${audit.math.r30Lift}%)`, col: '#34D399' },
+    { label: 'REFERRAL MULTIPLIER', val: `${audit.math.kCurrent}x`, sub: `Organic reach: ${audit.math.reachCurrent}x → ${audit.math.reachTarget}x`, col: '#6EE7B7' },
   ];
   kpis.forEach((k, i) => {
     const kx = 72 + i * 316;
@@ -423,12 +423,12 @@ export async function renderCyberCardBlob(audit) {
 
   ctx.fillStyle = '#F9FAFB';
   ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText('RETENTION CURVE: R(t) = (1-c)*exp(-λt) + c', cx + 24, cy + 38);
+  ctx.fillText('90-DAY CUSTOMER RETENTION FORECAST', cx + 24, cy + 38);
 
   ctx.fillStyle = '#94A3B8';
   ctx.fillText('■ CURRENT', cx + 615, cy + 38);
   ctx.fillStyle = '#34D399';
-  ctx.fillText('■ JAMMIE PATCH', cx + 755, cy + 38);
+  ctx.fillText('■ WITH JAMMIE', cx + 755, cy + 38);
 
   // Plot curves
   const gx0 = cx + 46;
@@ -521,7 +521,7 @@ export async function renderCyberCardBlob(audit) {
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '800 26px "JetBrains Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('RUN YOUR BRAND CYBER-AUDIT IN 15s · BUILT WITH JAMMIE →', W / 2, 1256);
+  ctx.fillText('RUN A WEBSITE & RETENTION AUDIT · BUILT WITH JAMMIE →', W / 2, 1256);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), 'image/png', 0.95);

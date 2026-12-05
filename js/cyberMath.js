@@ -1,8 +1,7 @@
 /**
- * Real-URL Brand & Retention Diagnostic Engine
- * Analyzes actual fetched webpage HTML + headline + offer model to explain
- * in plain English why visitors scroll past, why customers don't stick around,
- * what the business is probably doing wrong, and how Jammie fixes it.
+ * Website & Retention Diagnostic Engine
+ * Analyzes real fetched webpage HTML, headline clarity, trust signals,
+ * and retention setup in direct, plain-English business terms.
  */
 
 const BUZZWORD_LIST = [
@@ -56,20 +55,20 @@ export const CADENCE_OPTIONS = [
 ];
 
 export const OFFER_MODELS = [
-  { id: 'discount', label: '20% OFF / Flash Sales', baseChurn: 0.052, ltvPenalty: 0.28 },
-  { id: 'oneoff', label: 'One-time Purchases', baseChurn: 0.038, ltvPenalty: 0.14 },
+  { id: 'discount', label: 'Promotions / % Off Sales', baseChurn: 0.052, ltvPenalty: 0.28 },
+  { id: 'oneoff', label: 'One-Time Purchases', baseChurn: 0.038, ltvPenalty: 0.14 },
   { id: 'ritual', label: 'Subscriptions / Bundles', baseChurn: 0.019, ltvPenalty: 0.0 },
-  { id: 'community', label: 'Drops / VIP Community', baseChurn: 0.015, ltvPenalty: -0.06 },
+  { id: 'community', label: 'Member Drops / Community', baseChurn: 0.015, ltvPenalty: -0.06 },
 ];
 
 export const CHANNEL_MODES = [
-  { id: 'reels', label: 'Reels / Shorts', halfLifeSec: 1.7, kBase: 0.78 },
-  { id: 'meta', label: 'Meta / Paid Ads', halfLifeSec: 1.4, kBase: 0.52 },
+  { id: 'reels', label: 'Short Video / Reels', halfLifeSec: 1.7, kBase: 0.78 },
+  { id: 'meta', label: 'Paid Social Ads', halfLifeSec: 1.4, kBase: 0.52 },
   { id: 'linkedin', label: 'LinkedIn / Organic', halfLifeSec: 2.3, kBase: 0.89 },
-  { id: 'whatsapp', label: 'WhatsApp / Email', halfLifeSec: 3.1, kBase: 0.94 },
+  { id: 'whatsapp', label: 'Email / Direct Messaging', halfLifeSec: 3.1, kBase: 0.94 },
 ];
 
-function computeShannonEntropy(tokens) {
+function computeDiversityScore(tokens) {
   if (tokens.length <= 1) return 0.18;
   const freq = new Map();
   tokens.forEach((t) => freq.set(t, (freq.get(t) || 0) + 1));
@@ -99,10 +98,6 @@ function deriveBrandFromUrl(urlStr, fallbackTitle = '') {
   return 'YOUR BRAND';
 }
 
-/**
- * Runs a complete business, scroll-past & retention audit using real fetched webpage signals
- * (when a URL was scanned) combined with hook + business model math.
- */
 export function runCyberBrandAudit({
   url = '',
   brandName = '',
@@ -123,7 +118,7 @@ export function runCyberBrandAudit({
     extractedH1 ||
     extractedDesc ||
     extractedTitle ||
-    'Premium quality products designed to elevate your everyday routine';
+    'Quality products designed to improve your daily routine';
 
   const cleanBrand =
     (brandName || '').trim() ||
@@ -141,7 +136,6 @@ export function runCyberBrandAudit({
   const offer = OFFER_MODELS.find((o) => o.id === offerId) || OFFER_MODELS[0];
   const channel = CHANNEL_MODES.find((c) => c.id === channelId) || CHANNEL_MODES[0];
 
-  // Inspect real signals from webpage or hook
   const foundBuzzwords = [...new Set(tokens.filter((t) => BUZZWORD_LIST.includes(t)))];
   const pageBuzzwords = [...new Set(BUZZWORD_LIST.filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(pageLower)))];
   const triggerCount = tokens.filter((t) => CURIOSITY_WORDS.includes(t)).length;
@@ -157,8 +151,7 @@ export function runCyberBrandAudit({
   const weakCtas = ctas.filter((c) => WEAK_CTA_WORDS.has(c.toLowerCase()));
   const strongCtas = ctas.filter((c) => !WEAK_CTA_WORDS.has(c.toLowerCase()) && c.length >= 4);
 
-  // Math scoring
-  const entropyNorm = computeShannonEntropy(tokens);
+  const diversityNorm = computeDiversityScore(tokens);
   const wordCount = tokens.length;
   const fillerRatio = wordCount > 0 ? foundBuzzwords.length / wordCount : 0.4;
   const lengthPenalty = wordCount > 16 ? Math.min(0.22, (wordCount - 16) * 0.014) : wordCount < 4 ? 0.16 : 0;
@@ -167,7 +160,7 @@ export function runCyberBrandAudit({
 
   const rawStop =
     0.34 +
-    0.24 * entropyNorm +
+    0.24 * diversityNorm +
     0.14 * Math.min(1, triggerCount / 2) +
     0.1 * hasNumber +
     trustBonus -
@@ -178,7 +171,6 @@ export function runCyberBrandAudit({
   const scrollStopPct = Math.round(Math.max(16, Math.min(95, rawStop * 100)));
   const scrollPastPct = 100 - scrollStopPct;
 
-  // Weibull attention survival S(t)
   const lambdaSec = Math.max(0.85, channel.halfLifeSec * (0.55 + (scrollStopPct / 100) * 1.15));
   const survivalAt = (t) => Math.round(Math.exp(-Math.pow(t / lambdaSec, 1.35)) * 100);
   const attentionCurve = [
@@ -190,7 +182,6 @@ export function runCyberBrandAudit({
     { t: '12s', sec: 12.0, pct: survivalAt(12.0) },
   ];
 
-  // Retention math R(t)
   const effectiveOffer = hasDiscountTrap && offerId !== 'community' ? OFFER_MODELS[0] : offer;
   const retentionBonus = (hasRetentionLoop ? 0.009 : 0) + (hasReviews ? 0.004 : 0) + cadence.freqScore * 0.01;
   const lambdaChurn = Math.max(0.008, effectiveOffer.baseChurn - retentionBonus + fillerRatio * 0.012);
@@ -200,12 +191,12 @@ export function runCyberBrandAudit({
     Math.round(((1 - cFloor) * Math.exp(-lambdaChurn * day) + cFloor) * 100);
 
   const retentionCurve = [
-    { label: 'D1', day: 1, pct: retentionAt(1) },
-    { label: 'D7', day: 7, pct: retentionAt(7) },
-    { label: 'D14', day: 14, pct: retentionAt(14) },
-    { label: 'D30', day: 30, pct: retentionAt(30) },
-    { label: 'D60', day: 60, pct: retentionAt(60) },
-    { label: 'D90', day: 90, pct: retentionAt(90) },
+    { label: 'Day 1', day: 1, pct: retentionAt(1) },
+    { label: 'Day 7', day: 7, pct: retentionAt(7) },
+    { label: 'Day 14', day: 14, pct: retentionAt(14) },
+    { label: 'Day 30', day: 30, pct: retentionAt(30) },
+    { label: 'Day 60', day: 60, pct: retentionAt(60) },
+    { label: 'Day 90', day: 90, pct: retentionAt(90) },
   ];
   const r30 = retentionCurve[3].pct;
 
@@ -216,15 +207,14 @@ export function runCyberBrandAudit({
 
   const patchedR30 = jammieAt(30);
   const patchedCurve = [
-    { label: 'D1', day: 1, pct: jammieAt(1) },
-    { label: 'D7', day: 7, pct: jammieAt(7) },
-    { label: 'D14', day: 14, pct: jammieAt(14) },
-    { label: 'D30', day: 30, pct: patchedR30 },
-    { label: 'D60', day: 60, pct: jammieAt(60) },
-    { label: 'D90', day: 90, pct: jammieAt(90) },
+    { label: 'Day 1', day: 1, pct: jammieAt(1) },
+    { label: 'Day 7', day: 7, pct: jammieAt(7) },
+    { label: 'Day 14', day: 14, pct: jammieAt(14) },
+    { label: 'Day 30', day: 30, pct: patchedR30 },
+    { label: 'Day 60', day: 60, pct: jammieAt(60) },
+    { label: 'Day 90', day: 90, pct: jammieAt(90) },
   ];
 
-  // Viral K-Factor & 5-cycle compounding
   const kCurrent = Number(
     Math.max(
       0.26,
@@ -238,118 +228,112 @@ export function runCyberBrandAudit({
     return Number(sum.toFixed(1));
   };
 
-  // =========================================================================
-  // PLAIN-ENGLISH REASONING: WHY VISITORS LEAVE & WHY THE BUSINESS MAY FAIL
-  // =========================================================================
   const failureReasons = [];
 
   if (foundBuzzwords.length > 0 || (pageBuzzwords.length >= 2 && proofNumbers.length < 2)) {
     const sampleWords = (foundBuzzwords.length ? foundBuzzwords : pageBuzzwords).slice(0, 4).map((w) => `"${w}"`).join(', ');
     failureReasons.push({
-      title: '1. Generic buzzwords instead of clear value',
+      title: '1. Generic phrasing instead of concrete value',
       metric: `${sampleWords}`,
-      detail: `Your ${isLiveScan ? 'page' : 'headline'} leans on vague claims like ${sampleWords}. Strangers don't trust adjectives—if they can't tell what makes you better in 3 seconds, they hit Back.`,
+      detail: `Your ${isLiveScan ? 'page' : 'headline'} relies on broad claims such as ${sampleWords}. First-time visitors leave quickly when they cannot see a specific benefit within 3 seconds.`,
     });
   }
 
   if (wordCount > 14 || wordCount < 4 || (!extractedH1 && isLiveScan)) {
     failureReasons.push({
-      title: '2. Confusing first 3 seconds on mobile',
-      metric: !extractedH1 && isLiveScan ? 'No clear H1 found' : `${wordCount} words in hero`,
+      title: '2. Unclear opening impression on mobile',
+      metric: !extractedH1 && isLiveScan ? 'Missing main heading' : `${wordCount} words in opening line`,
       detail:
         !extractedH1 && isLiveScan
-          ? `We didn't detect a clear <h1> main headline on ${siteData.finalUrl}. Without one bold promise at the top, visitors bounce before scrolling.`
+          ? `No clear main <h1> headline was detected on ${siteData.finalUrl}. Visitors need one direct statement at the top explaining what you offer.`
           : wordCount > 14
-            ? `Your opening line is ${wordCount} words long. Phone users read ~7–10 words before scrolling past—anything longer gets skipped.`
-            : `Your opening line is too short to explain who it's for and what problem you solve.`,
+            ? `Your opening line is ${wordCount} words long. Mobile visitors scan 7–10 words before deciding whether to stay.`
+            : `Your opening line is too brief to communicate who the product is for and what problem it solves.`,
     });
   }
 
   if (!hasReviews && !hasGuarantee) {
     failureReasons.push({
-      title: '3. First-time buyers have no reason to trust you yet',
-      metric: '0 reviews / guarantee found',
-      detail: `No visible customer reviews, star ratings, or risk-reversal ("30-day guarantee / free returns") showed up on the page. Buying from a new brand feels risky without social proof.`,
+      title: '3. Insufficient social proof and risk reduction',
+      metric: 'No reviews or guarantee detected',
+      detail: `No visible customer ratings, testimonials, or return/trial guarantees appeared on the page. First-time buyers hesitate when proof is absent.`,
     });
   }
 
   if (hasDiscountTrap || offer.id === 'discount' || offer.id === 'oneoff') {
     failureReasons.push({
-      title: '4. Customers buy once and disappear (No retention habit)',
-      metric: `${r30}% stay by Day 30`,
+      title: '4. One-time buyer drop-off (weak retention loop)',
+      metric: `${r30}% active at Day 30`,
       detail:
         hasDiscountTrap || offer.id === 'discount'
-          ? `Relying on "% OFF" promos attracts bargain hunters who buy once and ignore full-price launches. Without a Day-3 and Day-14 follow-up ritual, most buyers never return.`
-          : `There's no visible subscription, refill nudge, or community hook keeping buyers engaged after checkout—so you have to pay Meta/Google again for every repeat sale.`,
+          ? `Frequent percentage discounts attract price-sensitive buyers who wait for sales rather than returning at full price.`
+          : `Without a refill schedule, follow-up sequence, or member offer after checkout, most customers buy once and do not return.`,
     });
   }
 
   if (isLiveScan && !siteData.hasOgImage) {
     failureReasons.push({
-      title: '5. Broken link previews kill word-of-mouth sharing',
-      metric: 'Missing og:image',
-      detail: `Your URL has no OpenGraph preview image. When a customer shares your link on WhatsApp or LinkedIn, it shows a plain blank link that nobody clicks.`,
+      title: '5. Missing social share preview image',
+      metric: 'No og:image tag',
+      detail: `Your page lacks an OpenGraph preview image. Links shared in messaging apps or LinkedIn appear without visual context, lowering click-through rates.`,
     });
   }
 
   if (isLiveScan && (weakCtas.length > 0 || strongCtas.length === 0)) {
     failureReasons.push({
-      title: '6. Weak or unclear "Next Step" buttons',
-      metric: weakCtas.length ? `Found "${weakCtas[0]}"` : 'No strong CTA',
-      detail: `Buttons like "${weakCtas[0] || 'Learn More'}" feel like homework. Buyers convert faster when the button states the exact outcome (e.g., "Get My 7-Day Kit" or "Try Free in 15s").`,
+      title: '6. Passive call-to-action buttons',
+      metric: weakCtas.length ? `Found "${weakCtas[0]}"` : 'Unclear primary CTA',
+      detail: `Generic labels like "${weakCtas[0] || 'Learn More'}" lower intent. Specific outcome-focused buttons improve conversion.`,
     });
   }
 
   if (cadence.id === 'low') {
     failureReasons.push({
-      title: '7. People simply forget your brand exists',
-      metric: '1–2 posts/wk',
-      detail: `Posting only 1–2 times a week means 95% of your past visitors never see you again before buying from a louder competitor.`,
+      title: '7. Low brand recall between buying cycles',
+      metric: '1–2 posts/week',
+      detail: `Publishing once or twice per week makes it difficult for prospective buyers to remember your brand when they are ready to purchase.`,
     });
   }
 
   if (failureReasons.length === 0) {
     failureReasons.push({
-      title: 'Main Risk: Creative fatigue after the first click',
-      metric: `S(3.0s) = ${survivalAt(3.0)}%`,
-      detail: `Your initial hook is solid, so your biggest failure risk is showing the same ad angle too long until click costs rise—plus losing one-time buyers after Day 14.`,
+      title: 'Primary Risk: Creative fatigue over time',
+      metric: `${survivalAt(3.0)}% stay past 3s`,
+      detail: `Your opening clarity is solid. The main operational risk is running the same ad angle until performance declines and losing buyers after their first order.`,
     });
   }
 
-  // =========================================================================
-  // CONCRETE FIXES + HOW JAMMIE SOLVES EACH PROBLEM
-  // =========================================================================
   const retentionFixes = [
     {
-      lift: `+${Math.min(34, Math.max(12, Math.round(scrollPastPct * 0.48)))}% More Clicks`,
-      action: 'Rewrite your opening line to name the exact buyer + payoff in <10 words',
-      rewrite: `Instead of "${effectiveHook.slice(0, 68)}${effectiveHook.length > 68 ? '…' : ''}" → Try: "How ${cleanBrand} helps you skip [main headache] in 7 days — backed by real buyers"`,
-      jammieFix: 'Jammie reads your store & reviews to draft fresh, non-generic ad hooks and reel scripts every single morning.',
+      lift: `+${Math.min(34, Math.max(12, Math.round(scrollPastPct * 0.48)))}% Attention`,
+      action: 'State the target buyer and core outcome in under 10 words',
+      rewrite: `Suggested direction: "How ${cleanBrand} helps [target customer] achieve [specific result] in [timeframe]."`,
+      jammieFix: 'Jammie drafts fresh, specific ad headlines and video scripts each morning based on your store and customer reviews.',
     },
     {
       lift: `+${Math.max(10, patchedR30 - r30)}% Day-30 Retention`,
       action:
         hasDiscountTrap || offer.id === 'discount'
-          ? 'Stop training buyers to wait for coupons—add a Day-3 & Day-14 post-purchase ritual'
-          : 'Turn one-time buyers into repeat customers with automated Day-3 & Day-14 check-ins',
-      rewrite: `Send a Day-3 "how to get the best results" guide + a Day-14 personalized bundle/refill nudge (lifts 30-day retention from ${r30}% to ${patchedR30}%).`,
-      jammieFix: 'Jammie connects to Shopify & Klaviyo to write your welcome, abandoned-cart, and win-back email flows ready for 1-tap approval.',
+          ? 'Replace recurring discounts with Day-3 onboarding and Day-14 follow-ups'
+          : 'Add structured post-purchase check-ins on Day 3 and Day 14',
+      rewrite: `Send a Day-3 product usage guide and a Day-14 tailored recommendation to lift 30-day retention from ${r30}% to ${patchedR30}%.`,
+      jammieFix: 'Jammie connects with Shopify and Klaviyo to prepare welcome, cart-recovery, and win-back emails for your approval.',
     },
     {
-      lift: !hasReviews ? '+Trust & Social Proof' : `${kCurrent} → ${kTarget} Viral K`,
+      lift: !hasReviews ? '+Trust & Conversion' : `${kCurrent}x → ${kTarget}x Referral`,
       action: !hasReviews
-        ? 'Put 2 real customer quotes + a clear guarantee directly under your main button'
-        : 'Add a shareable buyer moment & clean link preview card (og:image)',
+        ? 'Place verified customer quotes and a guarantee near your main button'
+        : 'Add a shareable customer milestone and ensure link previews are configured',
       rewrite: !hasReviews
-        ? `Show specific buyer outcomes ("4.9★ from 1,200+ orders · 30-day easy returns") right above the fold.`
-        : `Every buyer share compounds reach ${compoundReach(kTarget)}x over 5 cycles instead of ${compoundReach(kCurrent)}x.`,
-      jammieFix: 'Jammie mines your Judge.me/customer reviews to surface why people actually buy—and fixes storefront copy & bundles to match.',
+        ? `Display concrete customer feedback ("4.9 rating across 1,200+ orders · 30-day returns") directly above the fold.`
+        : `Higher referral sharing compounds organic reach from ${compoundReach(kCurrent)}x to ${compoundReach(kTarget)}x over 5 cycles.`,
+      jammieFix: 'Jammie analyzes customer reviews to surface real buying triggers and recommends storefront and bundle improvements.',
     },
   ];
 
   const compositeScore = Math.round(scrollStopPct * 0.45 + r30 * 0.35 + Math.min(100, kCurrent * 75) * 0.2);
   const grade =
-    compositeScore >= 76 ? 'STRONG FOUNDATION' : compositeScore >= 58 ? 'LEAKING CUSTOMERS' : 'HIGH CHURN RISK';
+    compositeScore >= 76 ? 'STRONG FOUNDATION' : compositeScore >= 58 ? 'NEEDS ATTENTION' : 'HIGH DROP-OFF RISK';
 
   return {
     brandName: cleanBrand,
@@ -381,7 +365,7 @@ export function runCyberBrandAudit({
     compositeScore,
     grade,
     math: {
-      entropyPct: Math.round(entropyNorm * 100),
+      entropyPct: Math.round(diversityNorm * 100),
       fillerPct: Math.round(fillerRatio * 100),
       scrollStopPct,
       scrollPastPct,
