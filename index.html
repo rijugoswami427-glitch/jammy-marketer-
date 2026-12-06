@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Brand Jam Jar &amp; Website Retention Audit · Free Brand Marketing Toy by Jammie</title>
+  <title>Jammie Growth Intelligence · Brand Diagnostics, Unit Economics &amp; Website Retention Audit</title>
   <meta name="description" content="Free 15-second brand marketing toy and live website retention scanner. Discover your Brand Jam Flavor, Marketing Nutrition Facts, and why customers scroll past your URL—zero sign-up." />
   <meta name="keywords" content="brand marketing toy, website retention audit, why customers scroll past, conversion optimization tool, jammie ai, brand jam jar, d2c growth tool, founder marketing audit" />
   <meta name="robots" content="index, follow" />
@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=pdf4" />
+  <link rel="stylesheet" href="./styles.css?v=pro5" />
 </head>
 <body class="cyber-mode">
   <div class="app-shell">
@@ -64,7 +64,7 @@
           </g>
         </svg>
         <span class="brand-wordmark">jammie</span>
-        <span class="brand-sub">WEB TOY</span>
+        <span class="brand-sub">GROWTH SUITE</span>
       </a>
       <div class="topbar-actions">
         <a id="topDownloadDeckBtn" class="bookmarks-pill-btn pdf-pill-btn" href="./presentation/Jammie-Brand-Marketer-8Min-Presentation.pdf" download="Jammie-Brand-Marketer-8Min-Presentation.pdf" title="Download 8-Minute Presentation (.pdf)" aria-label="Download 8-Minute Presentation PDF">
@@ -85,6 +85,30 @@
       </div>
     </header>
 
+    <!-- Executive Telemetry Command Bar -->
+    <section id="execCommandBar" class="exec-command-bar" aria-label="Workspace Telemetry">
+      <div class="cmd-metrics">
+        <div class="cmd-stat">
+          <span class="cmd-lbl">PROJECTED 90D LIFT</span>
+          <strong id="cmdBarLift" class="cmd-val emerald">+$0 / 90d</strong>
+        </div>
+        <div class="cmd-stat">
+          <span class="cmd-lbl">CRO READINESS</span>
+          <strong id="cmdBarCro" class="cmd-val sky">0%</strong>
+        </div>
+        <div class="cmd-stat">
+          <span class="cmd-lbl">EXECUTION CHANNELS</span>
+          <strong id="cmdBarChannels" class="cmd-val">3 Active</strong>
+        </div>
+      </div>
+      <div class="cmd-nav-pills">
+        <a class="cmd-jump" href="#revenueSimCard">Unit Economics</a>
+        <a class="cmd-jump" href="#croScorecardCard">12-Point CRO Audit</a>
+        <a class="cmd-jump" href="#channelPlannerCard">Channel Planner</a>
+        <a class="cmd-jump" href="#engagementHub">Headline Lab</a>
+      </div>
+    </section>
+
     <!-- 2-Mode Switcher -->
     <nav class="mode-switch" aria-label="Experience mode">
       <button id="modeJamBtn" class="mode-tab active" type="button">Brand Profile Jar</button>
@@ -99,7 +123,7 @@
 
     <!-- Hero -->
     <section id="heroSection" class="hero">
-      <div class="edition-tag" id="editionTag">NO SIGN-UP · 15-SECOND DIAGNOSTIC</div>
+      <div class="edition-tag" id="editionTag">ZERO LOGIN · REAL-TIME REVENUE &amp; RETENTION INTELLIGENCE</div>
       <h1 id="heroTitle">DIAGNOSE YOUR <span class="accent">BRAND PROFILE.</span></h1>
       <p id="heroSub" class="sub">Three quick inputs, zero sign-up. Get your Brand Profile Jar, Marketing Breakdown, and primary growth recommendation.</p>
       <div class="hero-download-row">
@@ -403,6 +427,121 @@
          INTERACTIVE BRAND DIAGNOSTIC LAB (PURE SIGNAL)
          =================================================== -->
     <section id="engagementHub" class="signal-hub" aria-label="Interactive Brand Growth Lab">
+      <!-- 0. 90-Day Unit Economics & Retention Revenue Simulator -->
+      <article id="revenueSimCard" class="hub-card pro-wide-card">
+        <div class="hub-head">
+          <span class="hub-kicker">UNIT ECONOMICS &amp; PAYBACK SIMULATOR</span>
+          <div class="hub-head-actions">
+            <span class="hub-pill">LIVE FINANCIAL MODEL</span>
+            <button id="exportSimPdfBtn" class="bm-mini-btn" type="button">⬇ Export Brief (.pdf)</button>
+          </div>
+        </div>
+        <div class="sim-layout">
+          <div class="sim-controls-col">
+            <h2>MODEL YOUR 90-DAY REVENUE &amp; CAC PAYBACK LIFT.</h2>
+            <p class="hub-sub">Adjust your store's current spend, AOV, conversion, and 30-day repeat rate to quantify what fixing opening clarity and automated Day-3/Day-14 follow-ups adds to net revenue.</p>
+            <div id="simPresetRow" class="preset-row" style="margin-bottom:14px;"></div>
+
+            <div class="sim-slider-group">
+              <div class="sim-slider-top">
+                <label for="simSpendRange">Monthly Paid Acquisition Spend</label>
+                <strong id="simSpendVal">$15,000</strong>
+              </div>
+              <input id="simSpendRange" class="pro-range" type="range" min="1000" max="100000" step="500" value="15000" />
+            </div>
+
+            <div class="sim-slider-group">
+              <div class="sim-slider-top">
+                <label for="simAovRange">Average Order Value (AOV)</label>
+                <strong id="simAovVal">$88</strong>
+              </div>
+              <input id="simAovRange" class="pro-range" type="range" min="25" max="500" step="2" value="88" />
+            </div>
+
+            <div class="sim-slider-group">
+              <div class="sim-slider-top">
+                <label for="simCvrRange">Site Conversion Rate (%)</label>
+                <strong id="simCvrVal">2.1%</strong>
+              </div>
+              <input id="simCvrRange" class="pro-range" type="range" min="0.5" max="7.5" step="0.1" value="2.1" />
+            </div>
+
+            <div class="sim-slider-group">
+              <div class="sim-slider-top">
+                <label for="simRepeatRange">30-Day Repeat Purchase Rate (%)</label>
+                <strong id="simRepeatVal">22%</strong>
+              </div>
+              <input id="simRepeatRange" class="pro-range" type="range" min="5" max="75" step="1" value="22" />
+            </div>
+          </div>
+
+          <div class="sim-output-col">
+            <div class="sim-kpi-grid">
+              <div class="sim-kpi-box">
+                <span class="sk-lbl">CURRENT BLENDED CAC</span>
+                <strong id="simKpiCac" class="sk-val">$79</strong>
+                <span id="simKpiCacSub" class="sk-sub">Projected: $63 blended CAC</span>
+              </div>
+              <div class="sim-kpi-box">
+                <span class="sk-lbl">CAC PAYBACK WINDOW</span>
+                <strong id="simKpiPayback" class="sk-val sky">38d</strong>
+                <span id="simKpiPaybackSub" class="sk-sub">Drops to 28 days</span>
+              </div>
+              <div class="sim-kpi-box">
+                <span class="sk-lbl">EST. MONTHLY LIFT</span>
+                <strong id="simKpiMonthly" class="sk-val emerald">+$4,020</strong>
+                <span id="simKpiMonthlySub" class="sk-sub">191 -&gt; 237 orders/mo</span>
+              </div>
+              <div class="sim-kpi-box accent">
+                <span class="sk-lbl">90-DAY NET IMPACT</span>
+                <strong id="simKpi90d" class="sk-val emerald">+$16,800</strong>
+                <span id="simKpi90dSub" class="sk-sub">At 2.60% CVR &amp; 33% repeat</span>
+              </div>
+            </div>
+            <div class="sim-chart-box">
+              <svg id="simProjectionSvg" class="cyber-chart-svg" viewBox="0 0 560 195"></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 0B. 12-Point Conversion & Retention Readiness Scorecard -->
+      <article id="croScorecardCard" class="hub-card pro-wide-card">
+        <div class="hub-head">
+          <span class="hub-kicker">12-POINT CONVERSION &amp; RETENTION AUDIT</span>
+          <div class="hub-head-actions">
+            <span id="croReadinessScore" class="hub-pill">25% READY</span>
+            <button id="exportCroPdfBtn" class="bm-mini-btn" type="button">⬇ Export Action Plan (.pdf)</button>
+          </div>
+        </div>
+        <div class="cro-header-bar">
+          <div>
+            <h2>EXECUTION CHECKLIST &amp; PRIORITIZED FIX QUEUE.</h2>
+            <p id="croLeakEstimate" class="hub-sub" style="margin-bottom:0;">Est. Conversion &amp; Retention Drag: calculating...</p>
+          </div>
+          <div class="cro-meter-wrap">
+            <div class="chaos-track" style="height:10px;">
+              <div id="croProgressBar" class="chaos-fill" style="width:25%"></div>
+            </div>
+          </div>
+        </div>
+        <div id="croChecklistGrid" class="cro-checklist-grid"></div>
+        <div class="cro-queue-header">HIGHEST-ROI FIXES QUEUED NEXT</div>
+        <div id="croPriorityQueue" class="cro-priority-queue"></div>
+      </article>
+
+      <!-- 0C. Multi-Channel Execution & Creative Fatigue Planner -->
+      <article id="channelPlannerCard" class="hub-card pro-wide-card">
+        <div class="hub-head">
+          <span class="hub-kicker">MULTI-CHANNEL CADENCE &amp; CREATIVE CAPACITY</span>
+          <span class="hub-pill">SELECT ACTIVE CHANNELS</span>
+        </div>
+        <h2>WEEKLY DELIVERABLES &amp; CREATIVE REFRESH PLANNER.</h2>
+        <p class="hub-sub">Toggle the acquisition and lifecycle channels your team operates to size weekly creative throughput, fatigue windows, and Jammie's automated draft queue.</p>
+        <div id="channelPlannerGrid" class="channel-planner-grid"></div>
+        <div id="channelCapacitySummary" class="channel-capacity-summary"></div>
+      </article>
+
       <div class="hub-grid-2">
         <!-- 1. Live Opening Headline Tester -->
         <article class="hub-card">
@@ -477,7 +616,7 @@
     </section>
 
     <footer class="site-footer">
-      <div>Built with <strong>Jammie</strong> · Free Public Web Toy &amp; Brand Audit · Zero data stored</div>
+      <div>Built with <strong>Jammie</strong> · Executive Brand, Revenue &amp; Retention Suite · Zero data stored</div>
       <div class="footer-links">
         <a id="footerDownloadDeckBtn" class="stats-pill pdf-footer-pill" href="./presentation/Jammie-Brand-Marketer-8Min-Presentation.pdf" download="Jammie-Brand-Marketer-8Min-Presentation.pdf">⬇ Download 8-Min Presentation (.pdf)</a>
         <button id="footerBookmarksBtn" class="stats-pill" type="button">📌 Saved Bookmarks</button>
@@ -523,6 +662,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=pdf4"></script>
+  <script type="module" src="./js/app.js?v=pro5"></script>
 </body>
 </html>

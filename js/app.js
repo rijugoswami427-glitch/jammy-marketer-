@@ -13,6 +13,7 @@ import { playTap, playJarPop, setSoundEnabled, isSoundEnabled } from './sound.js
 import { trackEvent, getTelemetrySummary } from './analytics.js';
 import { renderShareCardBlob, renderCyberCardBlob } from './cardCanvas.js';
 import { buildReportPdfBlob, triggerBlobDownload, downloadHostedPdf } from './pdfExport.js';
+import { initDashboardPro, syncChecklistFromAudit } from './dashboardPro.js';
 import {
   CYBER_PRESETS,
   CADENCE_OPTIONS,
@@ -852,6 +853,7 @@ function renderCyberAudit(audit) {
   els.cyberWaitlistBtn.href = wUrl;
   els.topWaitlistBtn.href = wUrl;
   els.cyberWaitlistCopy.textContent = `${audit.brandName} loses ~${audit.math.scrollPastPct}% of cold visitors before reading, and only ~${audit.math.r30}% stay by Day 30. Jammie can lift projected retention to ${audit.math.patchedR30}% by automating daily fresh ad hooks & post-purchase follow-ups.`;
+  syncChecklistFromAudit(audit);
 }
 
 function getCyberShareUrl() {
@@ -1596,6 +1598,7 @@ function initEngagementHub() {
   initHookTester();
   initAbGame();
   initJammieMatrix();
+  initDashboardPro({ onTrack: trackEvent, onToast: showToast });
 }
 
 init();
