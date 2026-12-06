@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=pdf4" />
 </head>
 <body class="cyber-mode">
   <div class="app-shell">
@@ -67,10 +67,10 @@
         <span class="brand-sub">WEB TOY</span>
       </a>
       <div class="topbar-actions">
-        <button id="topDownloadDeckBtn" class="bookmarks-pill-btn pdf-pill-btn" type="button" title="Download 8-Minute Presentation (.pdf)" aria-label="Download 8-Minute Presentation PDF">
+        <a id="topDownloadDeckBtn" class="bookmarks-pill-btn pdf-pill-btn" href="./presentation/Jammie-Brand-Marketer-8Min-Presentation.pdf" download="Jammie-Brand-Marketer-8Min-Presentation.pdf" title="Download 8-Minute Presentation (.pdf)" aria-label="Download 8-Minute Presentation PDF">
           <span>⬇</span>
-          <span class="pdf-label">PDF</span>
-        </button>
+          <span class="pdf-label">Download .PDF</span>
+        </a>
         <button id="openBookmarksBtn" class="bookmarks-pill-btn" type="button" title="Saved bookmarks" aria-label="Open saved bookmarks">
           <span>📌</span>
           <span class="bm-label">Bookmarks</span>
@@ -102,6 +102,11 @@
       <div class="edition-tag" id="editionTag">NO SIGN-UP · 15-SECOND DIAGNOSTIC</div>
       <h1 id="heroTitle">DIAGNOSE YOUR <span class="accent">BRAND PROFILE.</span></h1>
       <p id="heroSub" class="sub">Three quick inputs, zero sign-up. Get your Brand Profile Jar, Marketing Breakdown, and primary growth recommendation.</p>
+      <div class="hero-download-row">
+        <a id="heroDownloadDeckBtn" class="hero-pdf-link" href="./presentation/Jammie-Brand-Marketer-8Min-Presentation.pdf" download="Jammie-Brand-Marketer-8Min-Presentation.pdf">
+          <span>⬇ Download 8-Minute Presentation (.pdf)</span>
+        </a>
+      </div>
     </section>
 
     <!-- Workbench (3-Tap Builder) -->
@@ -474,7 +479,7 @@
     <footer class="site-footer">
       <div>Built with <strong>Jammie</strong> · Free Public Web Toy &amp; Brand Audit · Zero data stored</div>
       <div class="footer-links">
-        <button id="footerDownloadDeckBtn" class="stats-pill pdf-footer-pill" type="button">⬇ Download 8-Min Presentation (.pdf)</button>
+        <a id="footerDownloadDeckBtn" class="stats-pill pdf-footer-pill" href="./presentation/Jammie-Brand-Marketer-8Min-Presentation.pdf" download="Jammie-Brand-Marketer-8Min-Presentation.pdf">⬇ Download 8-Min Presentation (.pdf)</a>
         <button id="footerBookmarksBtn" class="stats-pill" type="button">📌 Saved Bookmarks</button>
         <button id="openStatsBtn" class="stats-pill" type="button">📊 Live Loop Telemetry</button>
       </div>
@@ -518,6 +523,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=pdf4"></script>
 </body>
 </html>

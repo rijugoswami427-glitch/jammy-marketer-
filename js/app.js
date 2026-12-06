@@ -78,6 +78,7 @@ const els = {
   downloadPdfBtn: document.getElementById('downloadPdfBtn'),
   copyLinkBtn: document.getElementById('copyLinkBtn'),
   topDownloadDeckBtn: document.getElementById('topDownloadDeckBtn'),
+  heroDownloadDeckBtn: document.getElementById('heroDownloadDeckBtn'),
   footerDownloadDeckBtn: document.getElementById('footerDownloadDeckBtn'),
   remixBtn: document.getElementById('remixBtn'),
   toast: document.getElementById('toast'),
@@ -559,8 +560,12 @@ function init() {
 
   els.downloadCardBtn.addEventListener('click', handleDownloadCard);
   els.downloadPdfBtn?.addEventListener('click', handleDownloadBrandPdf);
-  els.topDownloadDeckBtn?.addEventListener('click', handleDownloadPresentationPdf);
-  els.footerDownloadDeckBtn?.addEventListener('click', handleDownloadPresentationPdf);
+  [els.topDownloadDeckBtn, els.heroDownloadDeckBtn, els.footerDownloadDeckBtn].forEach((link) => {
+    link?.addEventListener('click', (e) => {
+      e.preventDefault();
+      handleDownloadPresentationPdf();
+    });
+  });
 
   els.copyLinkBtn.addEventListener('click', async () => {
     trackEvent('link_copied', { flavor: state.result?.flavor.id });
