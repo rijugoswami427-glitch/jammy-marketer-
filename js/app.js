@@ -12,6 +12,7 @@ import {
 import { playTap, playJarPop, setSoundEnabled, isSoundEnabled } from './sound.js';
 import { trackEvent, getTelemetrySummary } from './analytics.js';
 import { renderShareCardBlob, renderCyberCardBlob } from './cardCanvas.js';
+import { buildReportPdfBlob, triggerBlobDownload, downloadHostedPdf } from './pdfExport.js';
 import {
   CYBER_PRESETS,
   CADENCE_OPTIONS,
@@ -74,7 +75,10 @@ const els = {
   shareWaBtn: document.getElementById('shareWaBtn'),
   shareLiBtn: document.getElementById('shareLiBtn'),
   downloadCardBtn: document.getElementById('downloadCardBtn'),
+  downloadPdfBtn: document.getElementById('downloadPdfBtn'),
   copyLinkBtn: document.getElementById('copyLinkBtn'),
+  topDownloadDeckBtn: document.getElementById('topDownloadDeckBtn'),
+  footerDownloadDeckBtn: document.getElementById('footerDownloadDeckBtn'),
   remixBtn: document.getElementById('remixBtn'),
   toast: document.getElementById('toast'),
   openStatsBtn: document.getElementById('openStatsBtn'),
@@ -114,6 +118,7 @@ const els = {
   cyberWaBtn: document.getElementById('cyberWaBtn'),
   cyberLiBtn: document.getElementById('cyberLiBtn'),
   cyberDlBtn: document.getElementById('cyberDlBtn'),
+  cyberPdfBtn: document.getElementById('cyberPdfBtn'),
   cyberCopyBtn: document.getElementById('cyberCopyBtn'),
   cyberWaitlistBtn: document.getElementById('cyberWaitlistBtn'),
   cyberWaitlistCopy: document.getElementById('cyberWaitlistCopy'),
@@ -365,6 +370,101 @@ async function handleDownloadCard() {
   }
 }
 
+function toSafeFileSlug(name = 'brand') {
+  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'brand';
+}
+
+function handleDownloadBrandPdf() {
+  const r = state.result;
+  if (!r) return;
+  const blob = buildReportPdfBlob({
+    meta: 'BRAND PROFILE DIAGNOSTIC · BUILT WITH JAMMIE',
+    title: `${r.brandName} - ${r.flavor.name}`,
+    subtitle: `Growth Readiness: ${r.chaosScore} / 100 · ${r.flavor.rarity}`,
+    sections: [
+      {
+        heading: 'MARKETING BREAKDOWN',
+        rows: r.nutrition.map((n) => `${n.label}: ${n.pct} (${n.note})`),
+      },
+      {
+        heading: 'KEY DIAGNOSIS & NEXT STEP',
+        rows: [
+          `Diagnosis: "${r.flavor.roast}"`,
+          `Primary Lever: ${r.secretIngredient}`,
+          `Recommended Next Step: ${r.flavor.pairing}`,
+          `Immediate Action: ${r.dailyDare}`,
+        ],
+      },
+      {
+        heading: 'BENCHMARK LINK',
+        rows: [getShareUrl()],
+      },
+    ],
+  });
+  triggerBlobDownload(blob, `${toSafeFileSlug(r.brandName)}-brand-profile.pdf`);
+  trackEvent('pdf_downloaded', { mode: 'jam', flavor: r.flavor.id });
+  showToast('Downloaded Brand Profile (.pdf)');
+}
+
+function handleDownloadCyberPdf() {
+  const a = state.cyber.audit;
+  if (!a) return;
+  const sections = [];
+  if (a.snapshot) {
+    const s = a.snapshot;
+    sections.push({
+      heading: 'LIVE WEBSITE SNAPSHOT',
+      rows: [
+        `URL: ${s.finalUrl}`,
+        `Page Title: ${s.title}`,
+        `Opening Headline (<h1>): "${s.h1}"`,
+        `Page Speed & Size: ${s.loadMs}ms | ${s.htmlSizeKb} KB HTML`,
+        `Trust Checks: Reviews=${s.hasReviews ? 'Yes' : 'No'} | Guarantee=${s.hasGuarantee ? 'Yes' : 'No'} | Pricing=${s.hasPricing ? 'Yes' : 'No'} | Repeat Loop=${s.hasRetentionLoop ? 'Yes' : 'No'}`,
+      ],
+    });
+  }
+  sections.push({
+    heading: 'KEY METRICS',
+    rows: [
+      `Opening Attention: ${a.math.scrollStopPct}% (Stay past 1.7s: ${a.math.t17SurvivalPct}%)`,
+      `30-Day Customer Retention: ${a.math.r30}% (Estimated with Jammie: ${a.math.patchedR30}%, +${a.math.r30Lift}%)`,
+      `Referral Multiplier: ${a.math.kCurrent}x (Organic Reach: ${a.math.reachCurrent}x -> ${a.math.reachTarget}x)`,
+    ],
+  });
+  sections.push({
+    heading: 'WHY VISITORS LEAVE & CUSTOMERS DO NOT RETURN',
+    rows: a.scrollPastReasons.map((r, i) => `${i + 1}. ${r.title} (${r.metric}) - ${r.detail}`),
+  });
+  sections.push({
+    heading: 'RECOMMENDED FIXES & HOW JAMMIE HELPS',
+    rows: a.retentionFixes.map((p, i) => `${i + 1}. ${p.action} [${p.lift}] -> ${p.rewrite} | Jammie: ${p.jammieFix}`),
+  });
+  sections.push({
+    heading: 'SHAREABLE AUDIT LINK',
+    rows: [getCyberShareUrl()],
+  });
+
+  const blob = buildReportPdfBlob({
+    meta: 'LIVE WEBSITE & RETENTION AUDIT · BUILT WITH JAMMIE',
+    title: `${a.brandName} - Website Audit`,
+    subtitle: `Status: ${a.grade}`,
+    sections,
+  });
+  triggerBlobDownload(blob, `${toSafeFileSlug(a.brandName)}-website-audit.pdf`);
+  trackEvent('pdf_downloaded', { mode: 'cyber', grade: a.grade });
+  showToast('Downloaded Website Audit (.pdf)');
+}
+
+async function handleDownloadPresentationPdf() {
+  playTap();
+  showToast('Downloading 8-Minute Presentation (.pdf)...');
+  await downloadHostedPdf(
+    './presentation/Jammie-Brand-Marketer-8Min-Presentation.pdf',
+    'Jammie-Brand-Marketer-8Min-Presentation.pdf'
+  );
+  trackEvent('presentation_pdf_downloaded', {});
+}
+
 function openStatsModal() {
   const summary = getTelemetrySummary();
   els.statsTag.textContent = summary.teamTag;
@@ -458,6 +558,9 @@ function init() {
   });
 
   els.downloadCardBtn.addEventListener('click', handleDownloadCard);
+  els.downloadPdfBtn?.addEventListener('click', handleDownloadBrandPdf);
+  els.topDownloadDeckBtn?.addEventListener('click', handleDownloadPresentationPdf);
+  els.footerDownloadDeckBtn?.addEventListener('click', handleDownloadPresentationPdf);
 
   els.copyLinkBtn.addEventListener('click', async () => {
     trackEvent('link_copied', { flavor: state.result?.flavor.id });
@@ -972,8 +1075,10 @@ function initCyberAudit(params) {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     trackEvent('card_downloaded', { mode: 'cyber' });
-    showToast('Cyber-Audit PNG saved!');
+    showToast('Website Audit PNG saved!');
   });
+
+  els.cyberPdfBtn?.addEventListener('click', handleDownloadCyberPdf);
 
   els.cyberWaitlistBtn.addEventListener('click', () => {
     trackEvent('waitlist_clicked', { source: 'cyberWaitlistBtn', mode: 'cyber' });

@@ -804,6 +804,11 @@ body::before {
   color: var(--ink);
 }
 
+.share-btn.pdf {
+  background: #0F172A;
+  color: #38BDF8;
+}
+
 /* Jammie Waitlist Off-ramp */
 .waitlist-card {
   margin-top: 16px;
@@ -1703,6 +1708,18 @@ body.cyber-mode .share-btn.dl {
 body.cyber-mode .share-btn.copy {
   border-color: rgba(255, 255, 255, 0.16);
   color: #E5E7EB;
+}
+
+body.cyber-mode .share-btn.pdf {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7DD3FC;
+}
+
+body.cyber-mode .pdf-pill-btn,
+body.cyber-mode .pdf-footer-pill {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
 }
 
 body.cyber-mode .waitlist-card,
